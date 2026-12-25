@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161623">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="bayaner.png" type="image/svg+xml">
+
+  <title>Bayaner</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+  <link rel="stylesheet" type="text/css" href="Style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+  <style>
+    html[lang="ar"] body,
+    html[lang="ar"] body :not(i):not(svg) {
+      font-family: "Noto Naskh Arabic", serif;
+    }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- ================= HEADER ================= -->
+
+  <header class="nav">
+
+
+    <div id="logo">
+      <a href="#home"><img src="bayanerw.png" alt="Bayaner logo" width="50" height="50">Bayaner</a>
+    </div>
+
+
+
+    <!-- DESKTOP MENU -->
+
+    <div class="left-nav">
+
+
+      <div id="search-box">
+        <input
+          id="searchInput"
+          type="search"
+          aria-label="Search Islamic World"
+          data-placeholder-en="Search..."
+          data-placeholder-ar="ابحث في العالم الإسلامي"
+          placeholder="Search...">
+        <span class="search-icon" aria-hidden="true">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </span>
+      </div>
+
+      <a href="#home"
+         data-en="Home"
+         data-ar="الرئيسية">
+         Home
+      </a>
+
+      <a href="#education"
+         data-en="Education"
+         data-ar="التعليم">
+         Education
+      </a>
+
+      <a href="#research"
+         data-en="Research"
+         data-ar="البحث">
+         Research
+      </a>
+
+      <a href="#news"
+         data-en="News"
+         data-ar="الأخبار">
+         News
+      </a>
+
+    </div>
+
+    <!-- SIGN IN -->
+
+    <div class="right-nav">
+
+      <!-- LANGUAGE BUTTON -->
+
+      <div id="lang">
+        <button type="button" id="languageBtn" aria-label="Choose website language" aria-controls="languageMenu" aria-expanded="false">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span id="languageText">English</span>
+        </button>
+        <div class="language-menu" id="languageMenu" role="listbox" aria-label="Choose website language">
+          <button type="button" role="option" aria-selected="true" data-language="en"><span lang="en">English</span><small>English</small></button>
+          <button type="button" role="option" aria-selected="false" data-language="ar"><span lang="ar">العربية</span><small>Arabic</small></button>
+          <button type="button" role="option" aria-selected="false" data-language="sw"><span lang="sw">Kiswahili</span><small>Swahili</small></button>
+          <button type="button" role="option" aria-selected="false" data-language="fr"><span lang="fr">Français</span><small>French</small></button>
+          <button type="button" role="option" aria-selected="false" data-language="es"><span lang="es">Español</span><small>Spanish</small></button>
+          <button type="button" role="option" aria-selected="false" data-language="hi"><span lang="hi">हिन्दी</span><small>Hindi</small></button>
+          <button type="button" role="option" aria-selected="false" data-language="zh"><span lang="zh">中文</span><small>Chinese</small></button>
+        </div>
+      </div>
+
+      <div class="auth-hover sign-in-hover">
+        <a
+          type="button"
+          class="sign-in-toggle"
+          id="signInToggle"
+          data-en="Sign in"
+          data-ar="تسجيل الدخول"
+          aria-controls="signInOverlay"
+          aria-expanded="false">
+          Sign in
+        </a>
+        <div class="auth-hover-card" id="signInPreview">
+          <strong data-en="Welcome back" data-ar="مرحبًا بعودتك">Welcome back</strong>
+          <p data-en="Sign in to continue learning and access your account." data-ar="سجّل الدخول لمتابعة التعلم والوصول إلى حسابك.">Sign in to continue learning and access your account.</p>
+          <button type="button" class="auth-preview-action" id="signInPreviewAction" data-en="Open sign in" data-ar="افتح تسجيل الدخول">Open sign in</button>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- GET STARTED -->
+
+    <div id="Started">
+
+      <a href="#"
+         id="getStartedToggle"
+         aria-controls="signupOverlay"
+         aria-expanded="false"
+         data-en="Get Started"
+         data-ar="ابدأ الآن">
+         Get Started
+      </a>
+      <div class="auth-hover-card get-started-preview" id="getStartedPreview">
+        <strong data-en="Start learning today" data-ar="ابدأ التعلم اليوم">Start learning today</strong>
+        <p data-en="Create a free account to explore lessons, research, and more." data-ar="أنشئ حسابًا مجانيًا لاستكشاف الدروس والأبحاث والمزيد.">Create a free account to explore lessons, research, and more.</p>
+        <button type="button" class="auth-preview-action" id="getStartedPreviewAction" data-en="Create free account" data-ar="أنشئ حسابًا مجانيًا">Create free account</button>
+      </div>
+
+    </div>
+
+
+    <!-- HAMBURGER -->
+
+    <button
+      class="menu-btn"
+      type="button"
+      aria-label="Open menu">
+
+      <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+
+  </header>
+
+
+  <!-- ================= MOBILE MENU ================= -->
+
+  <nav class="nav-menu">
+
+
+    <a href="#home">
+
+      <i class="fa-solid fa-house"></i>
+
+      <span
+        data-en="Home"
+        data-ar="الرئيسية">
+        Home
+      </span>
+
+    </a>
+
+
+    <a href="#education">
+
+      <i class="fa-solid fa-graduation-cap"></i>
+
+      <span
+        data-en="Education"
+        data-ar="التعليم">
+        Education
+      </span>
+
+    </a>
+
+
+    <a href="#research">
+
+      <i class="fa-solid fa-microscope"></i>
+
+      <span
+        data-en="Research"
+        data-ar="البحث">
+        Research
+      </span>
+
+    </a>
+
+
+    <a href="#news">
+
+      <i class="fa-solid fa-newspaper"></i>
+
+      <span
+        data-en="News"
+        data-ar="الأخبار">
+        News
+      </span>
+
+    </a>
+
+
+    <a href="#platform">
+
+      <i class="fa-solid fa-layer-group"></i>
+
+      <span
+        data-en="Platform"
+        data-ar="المنصة">
+        Platform
+      </span>
+
+    </a>
+
+
+  </nav>
+
+
+  <div class="sign-in-overlay auth-overlay" id="signInOverlay" hidden>
+    <div class="sign-in-modal" role="dialog" aria-modal="true" aria-labelledby="signInHeading">
+      <div class="sign-in-header">
+        <h3 id="signInHeading" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</h3>
+        <button type="button" class="sign-in-close" id="signInClose" aria-label="Close sign in form">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form class="sign-in-form" action="#" method="post">
+        <div class="sign-in-field">
+          <i class="fa fa-user" aria-hidden="true"></i>
+          <input type="email" name="email" autocomplete="email" data-placeholder-en="Email address" data-placeholder-ar="البريد الإلكتروني" placeholder="Email address" required>
+        </div>
+
+        <div class="sign-in-field">
+          <i class="fa fa-lock" aria-hidden="true"></i>
+          <input type="password" name="password" autocomplete="current-password" data-placeholder-en="Password" data-placeholder-ar="كلمة المرور" placeholder="Password" required>
+        </div>
+
+        <div class="sign-in-meta">
+          <label class="remember-box">
+            <input type="checkbox" name="remember">
+            <span data-en="Remember me" data-ar="تذكرني">Remember me</span>
+          </label>
+          <a href="#" data-en="Forgot Password?" data-ar="هل نسيت كلمة المرور؟">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="sign-in-submit" data-en="Submit" data-ar="إرسال">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= HOME ================= -->
+
+  <div class="content" id="home">
+    <div class="hero-wallpapers" aria-hidden="true">
+      <div class="hero-wallpaper is-active"></div>
+      <div class="hero-wallpaper"></div>
+    </div>
+
+
+
+
+    <h2 id="heroTitle">
+      <span id="heroTitleFirst">Discover the Beauty of Islamic</span><br>
+      <span id="heroTitleSecond">Knowledge</span>
+    </h2>
+
+
+    <p
+      data-en="Learn the Quran, explore research, and stay informed with the latest news - all in one place."
+      data-ar="تعلم القرآن، واستكشف البحوث، وابقَ على اطلاع بآخر الأخبار - كل ذلك في مكان واحد.">
+
+      Learn the Quran, explore research, and stay informed with
+      the latest news - <br>all in one place.
+
+    </p>
+
+    <a class="hero-category" id="heroCategory" href="#education">
+      <span class="hero-category-icon" aria-hidden="true">
+        <span class="hero-circle hero-circle-outer"></span>
+        <span class="hero-circle hero-circle-middle"></span>
+        <span class="hero-circle hero-circle-inner"></span>
+      </span>
+      <span id="heroCategoryLabel" data-en="Education" data-ar="التعليم">Education</span>
+    </a>
+
+    <div class="ExStart">
+
+
+      <button type="button" id="Start">
+
+        <a href="#"
+           data-en="Start Learning"
+           data-ar="ابدأ التعلم">
+
+          Start Learning
+
+        </a>
+
+      </button>
+
+
+      <button type="button" id="Explore">
+
+        <a href="#research"
+           data-en="Explore Research"
+           data-ar="استكشف الأبحاث">
+
+          Explore Research
+
+        </a>
+
+      </button>
+
+
+    </div>
+
+    <div class="hero-pagination" role="group" aria-label="Choose a featured section">
+      <button type="button" class="hero-dot is-active" data-slide="0"
+              aria-label="Education" aria-pressed="true"></button>
+      <button type="button" class="hero-dot" data-slide="1"
+              aria-label="Research" aria-pressed="false"></button>
+      <button type="button" class="hero-dot" data-slide="2"
+              aria-label="News" aria-pressed="false"></button>
+    </div>
+
+  </div>
+
+
+  <!-- ================= STATISTICS ================= -->
+
+  <div class="footer">
+
+
+    <div id="footer-1">
+
+      <h2>114</h2>
+
+      <span
+        data-en="Surahs"
+        data-ar="السور">
+        Surahs
+      </span>
+
+    </div>
+
+
+    <div id="footer-2">
+
+      <h2>6,236</h2>
+
+      <span
+        data-en="Verses"
+        data-ar="الآيات">
+        Verses
+      </span>
+
+    </div>
+
+
+    <div id="footer-3">
+
+      <h2>1,200+</h2>
+
+      <span
+        data-en="Videos"
+        data-ar="فيديو">
+        Videos
+      </span>
+
+    </div>
+
+
+    <div id="footer-4">
+
+      <h2>50K+</h2>
+
+      <span
+        data-en="Learners"
+        data-ar="المتعلمون">
+        Learners
+      </span>
+
+    </div>
+
+
+  </div>
+
+
+  <!-- ================= EDUCATION ================= -->
+
+  <div class="main-content" id="education">
+
+
+    <div id="Education">
+
+
+      <button type="button">
+
+        <i class="fa fa-graduation-cap"></i>
+
+        <span
+          data-en="EDUCATION"
+          data-ar="التعليم">
+          EDUCATION
+        </span>
+
+      </button>
+
+
+
+        <div class="lessons" id="lessonSlider">
+
+
+          <div class="lesson-card quran-card">
+            <a class="ebook-card-link" href="quran.html">
+              <div class="lesson-image quran-image" aria-hidden="true"></div>
+              <span class="ebook-card-eyebrow" data-en="Quran" data-ar="القرآن">Quran</span>
+              <div class="lesson-info ebook-card-info">
+                <h4 data-en="Quran Recitation" data-ar="تلاوة القرآن">Quran Recitation</h4>
+
+                <div class="ebook-card-reseters">
+                  <p data-en="Abdurehman Sudeis" data-ar="السديس">Abdurehman Sudeis</p>
+                  <p data-en="Sarah Bukhatir" data-ar="سارة بوخاطر">Sarah Bukhatir</p>
+                  <p data-en="Saad Al Ghamdi" data-ar="السعد الغامدي">Saad Al Ghamdi</p>
+                  <p data-en="Mishary Alfas" data-ar="ميشاري العفاسي">Mishary Alfas</p>
+                  <p data-en="Raad Muhammad" data-ar="رعد محمد">Raad Muhammad</p>
+                  <p data-en="Yasser Ibn Rasheed" data-ar="ياسر بن راشد">Yasser Ibn Rasheed</p>
+                </div>
+                <span class="ebook-card-cta">
+                  <span data-en="Explore" data-ar="استكشف">Explore</span>
+                </span>
+              </div>
+            </a>
+          </div>
+
+
+
+
+
+          <div class="lesson-card tutorial-card">
+            <a class="ebook-card-link" href="tutorials.html">
+              <div class="lesson-image tutorial-image" aria-hidden="true"></div>
+              <span class="ebook-card-eyebrow" data-en="Tutorial" data-ar="الدروس">Tutorial</span>
+              <div class="lesson-info ebook-card-info">
+                <h4 data-en="Online Tutorial" data-ar="دروس أونلاين">Online Tutorial</h4>
+
+                <ul class="ebook-card-topics">
+                  <li data-en="Quran" data-ar="القرآن">Quran</li>
+                  <li data-en="Fiqh" data-ar="الفقه">Fiqh</li>
+                  <li data-en="Hadith" data-ar="الحديث">Hadith</li>
+                  <li data-en="Seerah" data-ar="السيرة">Seerah</li>
+                  <li data-en="Arabic" data-ar="العربية">Arabic</li>
+                  <li data-en="Tauhid" data-ar="العربية">Tauhid</li>
+                </ul>
+                <span class="ebook-card-cta">
+                  <span data-en="Explore" data-ar="استكشف المكتبة">Explore</span>
+                </span>
+              </div>
+            </a>
+          </div>
+
+
+          <div class="lesson-card library-card">
+            <a class="ebook-card-link" href="library.html">
+              <div class="lesson-image library-image" aria-hidden="true"></div>
+              <span class="ebook-card-eyebrow" data-en="Library" data-ar="المكتبة">Library</span>
+              <div class="lesson-info ebook-card-info">
+                <h4 data-en="E-Books" data-ar="الكتب الإلكترونية">E-Books</h4>
+
+                <ul class="ebook-card-topics">
+                  <li data-en="Quran" data-ar="القرآن">Quran</li>
+                  <li data-en="Fiqh" data-ar="الفقه">Fiqh</li>
+                  <li data-en="Hadith" data-ar="الحديث">Hadith</li>
+                  <li data-en="Seerah" data-ar="السيرة">Seerah</li>
+                  <li data-en="Arabic" data-ar="العربية">Arabic</li>
+                  <li data-en="Tauhid"  data-ar="التوحيد">Tauhid</li>
+                  <li data-en="Tafsir"  data-ar="التفسير">Tafsir</li>
+                  <li data-en="Khuraso" data-ar="الخلاصة">Khuraso</li>
+              </ul>
+                <span class="ebook-card-cta">
+                  <span data-en="Explore" data-ar="استكشف المكتبة">Explore</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+
+
+
+
+    </div>
+
+
+  </div>
+
+
+
+  <!-- ================= PLATFORM ================= -->
+
+   <section id="platform">
+
+
+
+      <button type="button">
+
+        <i class="fa-solid fa-layer-group"></i>
+
+        <span
+          data-en="PLATFORM"
+          data-ar="التعليم">
+          PLATFORM
+        </span>
+
+      </button>
+
+
+    <div class="vplatform platform-library-platform">
+
+
+      <article class="platform-library-card islamic-calendar-card" id="calendar" aria-label="Islamic calendar">
+        <div class="calendar-heading">
+          <div>
+            <span class="calendar-eyebrow" data-en="ISLAMIC CALENDAR" data-ar="التقويم الهجري">ISLAMIC CALENDAR</span>
+            <h3 class="calendar-month" id="calendarMonth" aria-live="polite"></h3>
+          </div>
+          <span class="calendar-hijri-badge" id="calendarEra">AH</span>
+        </div>
+
+        <div class="calendar-controls">
+          <button type="button" class="calendar-nav" id="calendarPrevious" aria-label="Previous month">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="calendar-today" id="calendarToday" aria-label="Go to today"></button>
+          <button type="button" class="calendar-nav" id="calendarNext" aria-label="Next month">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="calendar-weekdays" id="calendarWeekdays" aria-hidden="true"></div>
+        <div class="calendar-days" id="calendarDays" role="grid" aria-label="Hijri calendar dates"></div>
+        <div class="calendar-footer">
+          <span class="calendar-today-dot" aria-hidden="true"></span>
+          <span data-en="Today" data-ar="اليوم">Today</span>
+          <span class="calendar-note" data-en="Umm al-Qura calendar" data-ar="تقويم أم القرى">Umm al-Qura calendar</span>
+        </div>
+
+      </article>
+
+
+
+      <article class="platform-library-card platform-clip-card">
+        <div id="clips">
+          <video id="platformClipVideo" autoplay muted loop playsinline aria-label="Islamic video clip">
+            <source src="29e26d77a05d63c7e9786f52790f41ee.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="platform-clip-nav platform-clip-nav-previous" id="platformClipPrevious" aria-label="Previous clip">
+            <i class="fa-duotone fa-solid fa-play-flip" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="platform-clip-nav platform-clip-nav-next" id="platformClipNext" aria-label="Next clip">
+            <i class="fa-duotone fa-solid fa-play-flip" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="platform-clip-caption">
+          <span class="platform-clip-eyebrow" data-en="SHORT CLIP" data-ar="مقطع قصير">SHORT CLIP</span>
+          <h3 data-en="Islamic Clips" data-ar="مقاطع إسلامية">Islamic Clips</h3>
+          <p data-en="Watch selected Islamic videos." data-ar="شاهد مقاطع إسلامية مختارة.">Watch selected Islamic videos.</p>
+        </div>
+        <div class="platform-clip-actions" role="group" aria-label="Clip navigation">
+          <div class="platform-clip-dot-group" role="group" aria-label="Clip actions">
+            <button type="button" class="platform-clip-like" aria-label="Like clip" aria-pressed="false">
+              <i class="fa-sharp fa-solid fa-heart" aria-hidden="true"></i>
+              <span class="platform-clip-count" id="platformClipLikeCount" aria-hidden="true">0</span>
+            </button>
+            <button type="button" class="platform-clip-save" aria-label="Save clip" aria-pressed="false">
+              <i class="fa-sharp fa-solid fa-bookmark" aria-hidden="true"></i>
+              <span class="platform-clip-count" id="platformClipSaveCount" aria-hidden="true">0</span>
+            </button>
+          </div>
+          <div class="platform-clip-dot-group" role="group" aria-label="Choose a clip">
+            <button type="button" class="platform-clip-dot" data-clip-slide="0" aria-label="Play clip 79" aria-pressed="false"></button>
+            <button type="button" class="platform-clip-dot" data-clip-slide="1" aria-label="Play clip 80" aria-pressed="false"></button>
+            <button type="button" class="platform-clip-dot" data-clip-slide="2" aria-label="Play clip 81" aria-pressed="false"></button>
+            <button type="button" class="platform-clip-dot" data-clip-slide="3" aria-label="Play clip 82" aria-pressed="false"></button>
+            <button type="button" class="platform-clip-dot" data-clip-slide="4" aria-label="Play clip 83" aria-pressed="false"></button>
+            <button type="button" class="platform-clip-dot" data-clip-slide="5" aria-label="Play clip 84" aria-pressed="false"></button>
+            <button type="button" class="platform-clip-dot" data-clip-slide="6" aria-label="Play clip 7" aria-pressed="false"></button>
+            <button type="button" class="platform-clip-dot" data-clip-slide="7" aria-label="Play clip 8" aria-pressed="false"></button>
+            <button type="button" class="platform-clip-dot" data-clip-slide="8" aria-label="Play clip 9" aria-pressed="false"></button>
+          </div>
+        </div>
+        <span class="visually-hidden" id="platformClipStatus" aria-live="polite"></span>
+      </article>
+
+
+      <article
+        class="platform-library-card platform-ad-card"
+        id="platformAdCard"
+        aria-label="Featured platform content"
+        aria-roledescription="carousel">
+        <img class="platform-ad-image" id="platformAdImage" src="Education.jpg" alt="" aria-hidden="true">
+        <div class="platform-ad-shade" aria-hidden="true"></div>
+        <div class="platform-ad-content">
+          <span class="platform-ad-eyebrow" data-en="FEATURED" data-ar="مميز">FEATURED</span>
+          <h3 class="platform-ad-title" id="platformAdTitle" aria-live="polite">Explore Islamic Learning</h3>
+          <p class="platform-ad-description" id="platformAdDescription">Build your knowledge with lessons rooted in the Quran and Sunnah.</p>
+          <a class="platform-ad-link" id="platformAdLink" href="#education">Explore education</a>
+          <div class="platform-ad-controls" aria-label="Advertisement controls">
+            <button type="button" class="platform-ad-nav platform-ad-nav-previous" id="platformAdPrevious" aria-label="Previous advertisement">
+              <i class="fa-duotone fa-solid fa-play-flip" aria-hidden="true"></i>
+            </button>
+            <span class="platform-ad-count" id="platformAdCount" aria-live="polite"></span>
+            <button type="button" class="platform-ad-nav platform-ad-nav-next" id="platformAdNext" aria-label="Next advertisement">
+              <i class="fa-duotone fa-solid fa-play-flip" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="platform-ad-pagination" id="platformAdPagination" role="group" aria-label="Choose an advertisement">
+            <button type="button" class="platform-ad-dot is-active" data-slide="0" aria-label="Advertisement 1" aria-pressed="true"></button>
+            <button type="button" class="platform-ad-dot" data-slide="1" aria-label="Advertisement 2" aria-pressed="false"></button>
+            <button type="button" class="platform-ad-dot" data-slide="2" aria-label="Advertisement 3" aria-pressed="false"></button>
+          </div>
+        </div>
+      </article>
+
+
+
+  </section>
+
+
+  <!-- ================= RESEARCH ================= -->
+
+  <section id="research">
+
+
+      <button type="button" id="deep-research">
+
+        <i class="fa-solid fa-microscope"></i>
+
+        <span
+          data-en="RESEARCH"
+          data-ar="التعليم">
+          RESEARCH
+        </span>
+
+      </button>
+
+
+    <h3 data-en="Dive Deep into Scholarship" data-ar="تعمّق في المعرفة">Dive Deep into Scholarship</h3>
+    <p><span data-en="Explore trusted video lectures and written records covering history, science, and Islamic thought." data-ar="استكشف محاضرات موثوقة وسجلات مكتوبة تتناول التاريخ والعلوم والفكر الإسلامي.">Explore trusted video lectures and written records covering history, science, and Islamic thought.</span> <a href="research.html" data-en="See more" data-ar="عرض المزيد">See more</a></p>
+
+
+
+    <div class="vresearch research-library-research">
+
+      <article class="research-library-card">
+        <div class="image1">
+          <video controls playsinline poster="k.jpg" aria-label="The History of Islamic Calligraphy video lecture"><source src="Allah_and_the_Cosmos_-_CREATION_IN_SIX_DAYS__[Part_1](1080p).mp4" type="video/mp4">Your browser does not support the video tag.</video>
+        </div>
+        <div class="research-library-info">
+
+          <p data-en="Allah and the Cosmos Creation In Six Days" data-ar="تاريخ الخط الإسلامي">Allah and the Cosmos Creation In Six Days</p>
+          <span class="research-name">Dr. Yusuf Al-Hassan</span>
+          <span class="research-date">18:24</span>
+        </div>
+      </article>
+
+
+      <article class="research-library-card">
+        <div class="image2">
+          <a class="research-card-action" href="article.html?id=science-of-hadith"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span data-en="Article" data-ar="مقالة">Article</span></a>
+        </div>
+        <div class="research-library-info">
+
+          <p data-en="Understanding the Science of Hadith" data-ar="فهم علم الحديث">Understanding the Science of Hadith</p>
+          <span class="research-name">Prof. Amina Ramadhan</span>
+          <span class="research-date">12 min read</span>
+        </div>
+      </article>
+
+
+       <article class="research-library-card">
+        <div class="image3">
+          <video controls playsinline poster="b.jpg" aria-label="A history of Islam and science with Timothy Winter video lecture"><source src="A history of Islam and science - with Timothy Winter.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+        </div>
+        <div class="research-library-info">
+
+          <p data-en="A history of Islam and science with Timothy Winter" data-ar="تاريخ الإسلام والعلوم مع تيموثي وينتر">A history of Islam and science with Timothy Winter</p>
+          <span class="research-name">Dr. Omary Farouk</span>
+          <span class="research-date">24:10</span>
+        </div>
+      </article>
+
+
+
+      <article class="research-library-card">
+        <div class="image4">
+          <a class="research-card-action" href="article.html?id=islamic-contributions-mathematics"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> <span data-en="Article" data-ar="مقالة">Article</span></a>
+        </div>
+
+        <div class="research-library-info">
+
+          <p data-en="Islamic Contributions to Mathematics" data-ar="إسهامات المسلمين في الرياضيات">Islamic Contributions to Mathematics</p>
+          <span class="research-name">Dr.Layla Hassan </span>
+          <span class="research-date">9 min read</span>
+        </div>
+      </article>
+    </div>
+
+  </section>
+
+
+
+  <!-- ================= NEWS ================= -->
+
+  <section id="news">
+
+
+      <button type="button">
+
+        <i class="fa fa-newspaper"></i>
+
+        <span
+          data-en="NEWS"
+          data-ar="التعليم">
+          NEWS
+        </span>
+
+      </button>
+
+
+
+    <h3 data-en="Stay Informed" data-ar="ابقَ على اطلاع">Stay Informed</h3>
+    <p><span data-en="The latest stories from the Muslim world, delivered through engaging video reports." data-ar="أحدث الأخبار من العالم الإسلامي عبر تقارير فيديو شيقة.">The latest stories from the Muslim world, delivered through engaging video reports.</span> <a href="news.html" data-en="See more" data-ar="عرض المزيد">See more</a></p>
+
+
+
+    <div class="vnews news-library-news">
+      <article class="news-library-card">
+        <div class="image">
+          <a class="news-category" href="news.html?category=Community" data-en="Community" data-ar="المجتمع">Community</a>
+          <img
+            class="news-video-poster"
+            src="https://i.ytimg.com/vi/KMlWDtlXmRI/hqdefault.jpg"
+            onerror="this.src='news-wallpaper.jpg'"
+            alt=""
+            aria-hidden="true">
+
+
+          <button type="button" class="news-video-play" aria-label="Watch report" aria-expanded="false"><i class="fa-solid fa-circle-play" aria-hidden="true"></i></button>
+          <button type="button" class="news-video-close" hidden aria-label="Close video"><span aria-hidden="true">&times;</span></button>
+          <iframe
+            id="newsVideo1"
+            data-src="https://www.youtube-nocookie.com/embed/KMlWDtlXmRI"
+            title="CBN News report on religion and birth-rate projections"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            hidden></iframe>
+        </div>
+
+        <div class="news-library-info">
+          <time class="news-date" datetime="2026-11-23">Nov 23, 2026</time>
+          <span class="news-source">CBN News</span>
+          <p class="news-title"
+             data-en="Islam Set to Become Largest Religion by Birthrate; Christianity Booms in Africa but Shrinks in U.S."
+             data-ar="الدين وتوقعات معدلات المواليد">Islam Set to Become Largest Religion by Birthrate; Christianity Booms in Africa but Shrinks in U.S.</p>
+        </div>
+      </article>
+
+
+      <article class="news-library-card">
+        <div class="image">
+          <a class="news-category" href="news.html?category=Culture" data-en="Culture" data-ar="الثقافة">Culture</a>
+          <img
+            class="news-video-poster"
+            src="https://i.ytimg.com/vi/2hfKqfPJM24/hqdefault.jpg"
+            onerror="this.src='news-wallpaper.jpg'"
+            alt=""
+            aria-hidden="true">
+          <button type="button" class="news-video-play" aria-label="Watch report" aria-expanded="false"><i class="fa-solid fa-circle-play" aria-hidden="true"></i></button>
+          <button type="button" class="news-video-close" hidden aria-label="Close video"><span aria-hidden="true">&times;</span></button>
+          <iframe
+            id="newsVideo2"
+            data-src="https://www.youtube-nocookie.com/embed/2hfKqfPJM24"
+            title="Islamic Circles report on religion in London"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            hidden></iframe>
+        </div>
+
+        <div class="news-library-info">
+          <time class="news-date" datetime="2025-04-22">Apr 22, 2025</time>
+          <span class="news-source">Islamic Circles</span>
+          <p class="news-title"data-en="Islam in London Unstoppable! London Becomes the Most Religious City, Many Churches Are Empty
+"
+             data-ar="نظرة على الحياة الدينية في لندن">Islam in London Unstoppable! London Becomes the Most Religious City, Many Churches Are Empty
+"</p>
+
+        </div>
+      </article>
+
+
+      <article class="news-library-card">
+        <div class="image">
+          <a class="news-category" href="news.html?category=Events" data-en="Events" data-ar="الفعاليات">Events</a>
+          <img
+            class="news-video-poster"
+            src="https://i.ytimg.com/vi/grpHjx8fVJQ/hqdefault.jpg"
+            onerror="this.src='news-wallpaper.jpg'"
+            alt=""
+            aria-hidden="true">
+
+          <button type="button" class="news-video-play" aria-label="Watch report" aria-expanded="false"><i class="fa-solid fa-circle-play" aria-hidden="true"></i></button>
+          <button type="button" class="news-video-close" hidden aria-label="Close video"><span aria-hidden="true">&times;</span></button>
+          <iframe
+            id="newsVideo3"
+            data-src="https://www.youtube-nocookie.com/embed/grpHjx8fVJQ"
+            title="Fox News report on Iran's response to a Trump warning"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            hidden></iframe>
+        </div>
+
+        <div class="news-library-info">
+          <time class="news-date" datetime="2026-11-23">Nov 23, 2026</time>
+          <span class="news-source">Fox News</span>
+          <p class="news-title"
+             data-en="
+Iran Responds to Trump’s warning: ‘We will absolutely NOT tolerate any aggression’"
+             data-ar="إيران ترد على تحذير من ترامب">
+Iran Responds to Trump’s warning: ‘We will absolutely NOT tolerate any aggression’</p>
+         </div>
+      </article>
+    </div>
+
+  </section>
+
+
+   <!-- ================= JOIN ================= -->
+
+  <div class="join">
+    <h2>Begin Your Journey Today</h2>
+    <p data-en="Join thousands of learners in deepening their understanding of Islam, free and open to everyone." data-ar="انضم إلى آلاف المتعلمين لتعميق فهمهم للإسلام، مجانًا ومتاح للجميع.">Join thousands of learners in deepening their understanding of Islam, free and open to everyone.</p>
+    <button
+      type="button"
+      class="join-signup-btn"
+      id="joinSignupBtn"
+      aria-controls="signupOverlay"
+      aria-expanded="false" data-en="Create Free Account" data-ar="أنشئ حسابًا مجانيًا">Create Free Account</button>
+  </div>
+
+  <div class="signup-overlay auth-overlay" id="signupOverlay" hidden>
+    <div class="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signupHeading">
+      <div class="signup-header">
+        <h3 id="signupHeading" data-en="Create Account" data-ar="إنشاء حساب">Create Account</h3>
+        <button type="button" class="signup-close" id="signupClose" aria-label="Close sign up form">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form class="signup-form" action="#" method="post">
+        <div class="signup-field">
+          <i class="fa fa-user" aria-hidden="true"></i>
+          <input type="text" name="fullname" autocomplete="name" minlength="2" maxlength="80" data-placeholder-en="Full name" data-placeholder-ar="الاسم الكامل" placeholder="Full name" required>
+        </div>
+
+        <div class="signup-field">
+          <i class="fa fa-envelope" aria-hidden="true"></i>
+          <input type="email" name="email" data-placeholder-en="Email address" data-placeholder-ar="البريد الإلكتروني" placeholder="Email address" required>
+        </div>
+
+        <div class="signup-field">
+          <i class="fa fa-lock" aria-hidden="true"></i>
+          <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" data-placeholder-en="Password (8+ characters)" data-placeholder-ar="كلمة المرور (8 أحرف أو أكثر)" placeholder="Password (8+ characters)" required>
+        </div>
+
+        <button type="submit" class="signup-submit" data-en="Sign Up" data-ar="إنشاء حساب">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="end">
+
+    <div id="end4">
+      <h4 data-en="Stay Updated" data-ar="ابقَ على اطلاع">Stay Updated</h4>
+      <p data-en="Subscribe to our newsletter for new lessons, research, and news." data-ar="اشترك في نشرتنا للحصول على دروس وأبحاث وأخبار جديدة.">Subscribe to our newsletter for new lessons, research, and news.</p>
+      <input type="email" data-placeholder-en="Email address" data-placeholder-ar="البريد الإلكتروني" placeholder="Email"><button type="button" data-en="Subscribe" data-ar="اشترك">Subscribe</button>
+    </div>
+
+    <div id="end1">
+      <div class="footer-logo">
+      <a href="#home"><img src="bayaner.jpg" alt="Bayaner logo" width="40" height="40">Bayaner</a>
+    </div>
+
+      <p>A comprehensive hub for Islamic education, research, and news.</p>
+    </div>
+
+    <div id="end2">
+      <h4 data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+      <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a><br>
+      <a href="#education" data-en="Education" data-ar="التعليم">Education</a><br>
+      <a href="#research" data-en="Research" data-ar="البحث">Research</a><br>
+      <a href="#news" data-en="News" data-ar="الأخبار">News</a>
+    </div>
+
+    <div id="end3">
+      <h4 data-en="Resources" data-ar="المصادر">Resources</h4>
+      <a href="quran.html" data-en="Quran Recitation" data-ar="تلاوة القرآن">Quran Recitation </a><br>
+      <a href="#calendar" data-en="Islamic Calendar" data-ar="التقويم الإسلامي">Islamic Calendar</a><br>
+      <a href="#clips" data-en="Short Clips" data-ar="مقاطع قصيرة">Short Clips</a><br>
+      <a href="library.html" data-en="Research Library" data-ar="مكتبة البحوث">Research Library</a>
+    </div>
+
+    <div id="end5">
+      <i class="fa-brands fa-x-twitter"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-youtube"></i>
+      <a href="#">©2026 Bayaner. All rights reserved.</a>
+    </div>
+
+
+  </div>
+  <section class="chat-widget" aria-label="AI Assistance" data-en-label="AI Assistance" data-ar-label="مساعدة الذكاء الاصطناعي">
+    <div class="chat-panel" id="chatPanel" aria-labelledby="chatTitle" hidden>
+      <header class="chat-header">
+        <div class="chat-header-copy">
+          <span class="chat-status" aria-hidden="true"></span>
+          <div>
+            <h2 id="chatTitle" data-en="AI Assistance" data-ar="مساعدة الذكاء الاصطناعي">AI Assistance</h2>
+            <p data-en="Islamic learning assistant" data-ar="مساعد للتعلم الإسلامي">Islamic learning assistant</p>
+          </div>
+        </div>
+        <button class="chat-minimize" id="chatMinimize" type="button" aria-label="Minimize chat">
+          <i class="fa-solid fa-minus" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite" aria-relevant="additions">
+        <p class="chat-welcome" data-en="Assalamu alaikum! Ask a question about Islamic learning." data-ar="السلام عليكم! اطرح سؤالاً عن التعلم الإسلامي.">
+          Assalamu alaikum! Ask a question about Islamic learning.
+        </p>
+        <p class="chat-demo-note" data-en="Use this local learning assistant for general Islamic study guidance." data-ar="استخدم مساعد التعلم المحلي هذا للإرشاد العام في الدراسة الإسلامية.">
+          Use this local learning assistant for general Islamic study guidance.
+        </p>
+      </div>
+
+      <form class="chat-compose" id="chatForm">
+        <label class="visually-hidden" for="chatInput" data-en="Write a message" data-ar="اكتب رسالة">Write a message</label>
+        <input
+          id="chatInput"
+          type="text"
+          maxlength="500"
+          autocomplete="off"
+          data-placeholder-en="Ask anything..."
+          data-placeholder-ar="اسأل عن أي شيء..."
+          placeholder="Ask anything..."
+          required
+        >
+        <button type="submit" aria-label="Send message">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+        </button>
+      </form>
+    </div>
+
+    <button class="chat-launcher" id="chatLauncher" type="button" aria-controls="chatPanel" aria-expanded="false">
+      <i class="fa-regular fa-comments" aria-hidden="true"></i>
+      <span data-en="AI Assistance" data-ar="مساعدة الذكاء الاصطناعي">AI Assistance</span>
+    </button>
+  </section>
+
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script>
+
+
+    /* ==========================================
+       HAMBURGER MENU
+    ========================================== */
+
+    const menuBtn =
+      document.querySelector(".menu-btn");
+
+    const navMenu =
+      document.querySelector(".nav-menu");
+
+    const header =
+      document.querySelector(".nav");
+
+    function updateHeaderOnScroll() {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+
+      const activeLine = 110;
+      const sections = Array.from(
+        document.querySelectorAll("#home, #education, #research, #news")
+      );
+      const currentSection = sections
+        .filter(function (section) {
+          const bounds = section.getBoundingClientRect();
+          return bounds.top <= activeLine && bounds.bottom > activeLine;
+        })
+        .pop();
+
+      document.querySelectorAll(".left-nav a").forEach(function (link) {
+        const isActive = currentSection &&
+          link.getAttribute("href") === "#" + currentSection.id;
+        link.classList.toggle("active", Boolean(isActive));
+
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+    updateHeaderOnScroll();
+
+
+    menuBtn.addEventListener("click", function () {
+
+      navMenu.classList.toggle("active");
+
+
+      const icon =
+        menuBtn.querySelector("i");
+
+
+      if (navMenu.classList.contains("active")) {
+
+        icon.classList.remove("fa-bars");
+
+        icon.classList.add("fa-xmark");
+
+        menuBtn.setAttribute(
+          "aria-label",
+          "Close menu"
+        );
+
+      } else {
+
+        icon.classList.remove("fa-xmark");
+
+        icon.classList.add("fa-bars");
+
+        menuBtn.setAttribute(
+          "aria-label",
+          "Open menu"
+        );
+
+      }
+
+    });
+
+
+    /* Funga mobile menu ukibonyeza link */
+
+    document
+      .querySelectorAll(".nav-menu a")
+      .forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+          navMenu.classList.remove("active");
+
+
+          const icon =
+            menuBtn.querySelector("i");
+
+
+          icon.classList.remove("fa-xmark");
+
+          icon.classList.add("fa-bars");
+
+        });
+
+      });
+
+
+
+    /* ==========================================
+       SIGN-IN AND SIGN-UP MODALS
+    ========================================== */
+
+    const signInToggle = document.getElementById("signInToggle");
+    const signInOverlay = document.getElementById("signInOverlay");
+    const signInClose = document.getElementById("signInClose");
+    const joinSignupBtn = document.getElementById("joinSignupBtn");
+    const getStartedToggle = document.getElementById("getStartedToggle");
+    const signupOverlay = document.getElementById("signupOverlay");
+    const signupClose = document.getElementById("signupClose");
+    const signupTriggers = [getStartedToggle, joinSignupBtn];
+    let activeAuthTrigger = null;
+
+    function openSignInModal() {
+      signupOverlay.hidden = true;
+      signupTriggers.forEach(function (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+      });
+      activeAuthTrigger = signInToggle;
+      signInOverlay.hidden = false;
+      signInToggle.setAttribute("aria-expanded", "true");
+      signInOverlay.querySelector("input").focus();
+    }
+
+    function closeSignInModal() {
+      signInOverlay.hidden = true;
+      signInToggle.setAttribute("aria-expanded", "false");
+      if (activeAuthTrigger) activeAuthTrigger.focus();
+      activeAuthTrigger = null;
+    }
+
+    function openSignupModal(trigger) {
+      signInOverlay.hidden = true;
+      signInToggle.setAttribute("aria-expanded", "false");
+      activeAuthTrigger = trigger;
+      signupOverlay.hidden = false;
+      signupTriggers.forEach(function (signupTrigger) {
+        signupTrigger.setAttribute("aria-expanded", "true");
+      });
+      signupOverlay.querySelector("input").focus();
+    }
+
+    function closeSignupModal() {
+      signupOverlay.hidden = true;
+      signupTriggers.forEach(function (trigger) {
+        trigger.setAttribute("aria-expanded", "false");
+      });
+      if (activeAuthTrigger) activeAuthTrigger.focus();
+      activeAuthTrigger = null;
+    }
+
+    signInToggle.addEventListener("click", function () {
+      if (signInOverlay.hidden) {
+        openSignInModal();
+      } else {
+        closeSignInModal();
+      }
+    });
+
+    signInClose.addEventListener("click", closeSignInModal);
+
+    signInOverlay.addEventListener("click", function (event) {
+      if (event.target === signInOverlay) {
+        closeSignInModal();
+      }
+    });
+
+    getStartedToggle.addEventListener("click", function (event) {
+      event.preventDefault();
+      openSignupModal(getStartedToggle);
+    });
+
+    document.getElementById("signInPreviewAction").addEventListener("click", openSignInModal);
+    document.getElementById("getStartedPreviewAction").addEventListener("click", function () {
+      openSignupModal(getStartedToggle);
+    });
+
+    joinSignupBtn.addEventListener("click", function () {
+      openSignupModal(joinSignupBtn);
+    });
+
+    signupClose.addEventListener("click", closeSignupModal);
+
+    signupOverlay.addEventListener("click", function (event) {
+      if (event.target === signupOverlay) {
+        closeSignupModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        if (!signInOverlay.hidden) closeSignInModal();
+        if (!signupOverlay.hidden) closeSignupModal();
+      }
+    });
+
+    /* ==========================================
+       LANGUAGE SWITCHER
+    ========================================== */
+
+    const languageBtn =
+      document.getElementById("languageBtn");
+
+    const languageText =
+      document.getElementById("languageText");
+    const languagePicker = document.getElementById("lang");
+    const languageOptions = Array.from(
+      document.querySelectorAll(".language-menu [data-language]")
+    );
+
+
+    let currentLanguage = "en";
+    const languageNames = {
+      en: "English",
+      ar: "العربية",
+      sw: "Kiswahili",
+      fr: "Français",
+      es: "Español",
+      hi: "हिन्दी",
+      zh: "中文"
+    };
+    const languageLocales = {
+      en: "en",
+      ar: "ar",
+      sw: "sw",
+      fr: "fr",
+      es: "es",
+      hi: "hi",
+      zh: "zh"
+    };
+    const languageTranslations = {
+      "Home": { ar: "الرئيسية", sw: "Nyumbani", fr: "Accueil", es: "Inicio", hi: "होम", zh: "首页" },
+      "Education": { ar: "التعليم", sw: "Elimu", fr: "Éducation", es: "Educación", hi: "शिक्षा", zh: "教育" },
+      "Research": { ar: "البحث", sw: "Utafiti", fr: "Recherche", es: "Investigación", hi: "अनुसंधान", zh: "研究" },
+      "News": { ar: "الأخبار", sw: "Habari", fr: "Actualités", es: "Noticias", hi: "समाचार", zh: "新闻" },
+      "Sign in": { ar: "تسجيل الدخول", sw: "Ingia", fr: "Se connecter", es: "Iniciar sesión", hi: "साइन इन", zh: "登录" },
+      "Get Started": { ar: "ابدأ الآن", sw: "Anza sasa", fr: "Commencer", es: "Comenzar", hi: "शुरू करें", zh: "开始使用" },
+      "Platform": { ar: "المنصة", sw: "Jukwaa", fr: "Plateforme", es: "Plataforma", hi: "प्लेटफ़ॉर्म", zh: "平台" },
+      "Learn the Quran, explore research, and stay informed with the latest news - all in one place.": { ar: "تعلم القرآن، واستكشف البحوث، وابقَ على اطلاع بآخر الأخبار - كل ذلك في مكان واحد.", sw: "Jifunze Quran, chunguza tafiti, na upate habari za hivi punde — yote katika sehemu moja.", fr: "Apprenez le Coran, explorez la recherche et suivez l’actualité, tout au même endroit.", es: "Aprende el Corán, explora investigaciones y mantente al día con las noticias, todo en un solo lugar.", hi: "क़ुरआन सीखें, शोध जानें और ताज़ा ख़बरों से जुड़े रहें—सब एक ही जगह।", zh: "在这里学习《古兰经》、探索研究并了解最新消息。" },
+      "Start Learning": { ar: "ابدأ التعلم", sw: "Anza kujifunza", fr: "Commencer à apprendre", es: "Empezar a aprender", hi: "सीखना शुरू करें", zh: "开始学习" },
+      "Explore Research": { ar: "استكشف الأبحاث", sw: "Chunguza tafiti", fr: "Explorer la recherche", es: "Explorar investigaciones", hi: "शोध देखें", zh: "探索研究" },
+      "Discover the Beauty of Islamic": { ar: "اكتشف جمال المعرفة", sw: "Gundua uzuri wa maarifa", fr: "Découvrez la beauté du savoir", es: "Descubre la belleza del conocimiento", hi: "इस्लामी ज्ञान", zh: "发现伊斯兰知识" },
+      "Knowledge": { ar: "الإسلامية", sw: "ya Kiislamu", fr: "islamique", es: "islámico", hi: "की सुंदरता", zh: "之美" },
+      "Surahs": { ar: "السور", sw: "Sura", fr: "Sourates", es: "Suras", hi: "सूरह", zh: "章" },
+      "Verses": { ar: "الآيات", sw: "Aya", fr: "Versets", es: "Versículos", hi: "आयतें", zh: "经文" },
+      "Videos": { ar: "فيديو", sw: "Video", fr: "Vidéos", es: "Videos", hi: "वीडियो", zh: "视频" },
+      "Learners": { ar: "المتعلمون", sw: "Wanafunzi", fr: "Apprenants", es: "Estudiantes", hi: "शिक्षार्थी", zh: "学习者" },
+      "EDUCATION": { ar: "التعليم", sw: "ELIMU", fr: "ÉDUCATION", es: "EDUCACIÓN", hi: "शिक्षा", zh: "教育" },
+      "Learn at Your Own Pace": { ar: "تعلم بالسرعة التي تناسبك", sw: "Jifunze kwa kasi yako", fr: "Apprenez à votre rythme", es: "Aprende a tu propio ritmo", hi: "अपनी गति से सीखें", zh: "按照自己的节奏学习" },
+      "Structured courses and lessons from the Quran, Sunnah, and Islamic sciences, taught by trusted scholars.": { ar: "دورات ودروس منظمة من القرآن والسنة والعلوم الإسلامية، يقدمها علماء موثوقون.", sw: "Kozi na masomo yaliyopangwa kuhusu Quran, Sunnah na elimu ya Kiislamu, yakifundishwa na wanazuoni wanaoaminika.", fr: "Des cours structurés sur le Coran, la Sunna et les sciences islamiques, enseignés par des spécialistes de confiance.", es: "Cursos estructurados sobre el Corán, la Sunna y las ciencias islámicas, impartidos por especialistas de confianza.", hi: "विश्वसनीय विद्वानों द्वारा पढ़ाए जाने वाले क़ुरआन, सुन्नत और इस्लामी विज्ञान के व्यवस्थित पाठ्यक्रम।", zh: "由可信学者讲授《古兰经》、圣行和伊斯兰学科的系统课程。" },
+      "Quran": { ar: "القرآن", sw: "Quran", fr: "Coran", es: "Corán", hi: "क़ुरआन", zh: "古兰经" },
+      "Quran Recitation": { ar: "تلاوة القرآن", sw: "Usomaji wa Quran", fr: "Récitation du Coran", es: "Recitación del Corán", hi: "क़ुरआन पाठ", zh: "古兰经诵读" },
+      "Tafsir": { ar: "التفسير", sw: "Tafsiri", fr: "Tafsir", es: "Tafsir", hi: "तफ़सीर", zh: "经注" },
+      "Explore": { ar: "استكشف", sw: "Chunguza", fr: "Découvrir", es: "Explorar", hi: "देखें", zh: "探索" },
+      "Tutorial": { ar: "الدروس", sw: "Mafunzo", fr: "Tutoriel", es: "Tutorial", hi: "ट्यूटोरियल", zh: "教程" },
+      "Online Tutorial": { ar: "دروس عبر الإنترنت", sw: "Mafunzo ya mtandaoni", fr: "Cours en ligne", es: "Tutorial en línea", hi: "ऑनलाइन पाठ", zh: "在线教程" },
+      "Fiqh": { ar: "الفقه", sw: "Fiqhi", fr: "Fiqh", es: "Fiqh", hi: "फ़िक़्ह", zh: "教法学" },
+      "Hadith": { ar: "الحديث", sw: "Hadithi", fr: "Hadith", es: "Hadiz", hi: "हदीस", zh: "圣训" },
+      "Seerah": { ar: "السيرة", sw: "Sira", fr: "Sîra", es: "Sira", hi: "सीरत", zh: "先知传记" },
+      "Arabic": { ar: "العربية", sw: "Kiarabu", fr: "Arabe", es: "Árabe", hi: "अरबी", zh: "阿拉伯语" },
+      "Tauhid": { ar: "التوحيد", sw: "Tawhidi", fr: "Tawhid", es: "Tawhid", hi: "तौहीद", zh: "认主独一" },
+      "Library": { ar: "المكتبة", sw: "Maktaba", fr: "Bibliothèque", es: "Biblioteca", hi: "पुस्तकालय", zh: "图书馆" },
+      "E-Books": { ar: "الكتب الإلكترونية", sw: "Vitabu pepe", fr: "Livres numériques", es: "Libros electrónicos", hi: "ई-पुस्तकें", zh: "电子书" },
+      "PLATFORM": { ar: "المنصة", sw: "JUKWAA", fr: "PLATEFORME", es: "PLATAFORMA", hi: "प्लेटफ़ॉर्म", zh: "平台" },
+      "ISLAMIC CALENDAR": { ar: "التقويم الهجري", sw: "KALENDA YA KIISLAMU", fr: "CALENDRIER ISLAMIQUE", es: "CALENDARIO ISLÁMICO", hi: "इस्लामी कैलेंडर", zh: "伊斯兰历" },
+      "Today": { ar: "اليوم", sw: "Leo", fr: "Aujourd’hui", es: "Hoy", hi: "आज", zh: "今天" },
+      "Umm al-Qura calendar": { ar: "تقويم أم القرى", sw: "Kalenda ya Umm al-Qura", fr: "Calendrier d’Umm al-Qura", es: "Calendario Umm al-Qura", hi: "उम्म अल-क़ुरा कैलेंडर", zh: "乌姆·库拉历" },
+      "SHORT CLIP": { ar: "مقطع قصير", sw: "KLIPI FUPI", fr: "EXTRAIT", es: "CLIP CORTO", hi: "छोटी क्लिप", zh: "短片" },
+      "Islamic Clips": { ar: "مقاطع إسلامية", sw: "Klipi za Kiislamu", fr: "Clips islamiques", es: "Clips islámicos", hi: "इस्लामी क्लिप", zh: "伊斯兰短片" },
+      "Watch selected Islamic videos.": { ar: "شاهد مقاطع إسلامية مختارة.", sw: "Tazama video teule za Kiislamu.", fr: "Regardez une sélection de vidéos islamiques.", es: "Mira una selección de videos islámicos.", hi: "चुने हुए इस्लामी वीडियो देखें।", zh: "观看精选伊斯兰视频。" },
+      "FEATURED": { ar: "مميز", sw: "ILIYOCHAGULIWA", fr: "À LA UNE", es: "DESTACADO", hi: "विशेष", zh: "精选" },
+      "Explore Islamic Learning": { ar: "اكتشف التعلم الإسلامي", sw: "Gundua elimu ya Kiislamu", fr: "Découvrez l’apprentissage islamique", es: "Explora el aprendizaje islámico", hi: "इस्लामी शिक्षा की खोज करें", zh: "探索伊斯兰学习" },
+      "Build your knowledge with guided lessons rooted in the Quran and Sunnah.": { ar: "ابنِ معرفتك بدروس موجهة مستمدة من القرآن والسنة.", sw: "Panua maarifa yako kupitia masomo yanayoongozwa na Quran na Sunnah.", fr: "Approfondissez vos connaissances grâce à des cours fondés sur le Coran et la Sunna.", es: "Amplía tus conocimientos con lecciones basadas en el Corán y la Sunna.", hi: "क़ुरआन और सुन्नत पर आधारित मार्गदर्शित पाठों से अपना ज्ञान बढ़ाएँ।", zh: "通过以《古兰经》和圣行为根基的课程增长知识。" },
+      "Explore education": { ar: "استكشف التعليم", sw: "Chunguza elimu", fr: "Explorer les cours", es: "Explorar cursos", hi: "शिक्षा देखें", zh: "探索课程" },
+      "Discover Islamic Research": { ar: "اكتشف البحوث الإسلامية", sw: "Gundua utafiti wa Kiislamu", fr: "Découvrez la recherche islamique", es: "Descubre la investigación islámica", hi: "इस्लामी शोध की खोज करें", zh: "探索伊斯兰研究" },
+      "Read research articles and explore thoughtful answers to modern questions.": { ar: "اقرأ مقالات بحثية واستكشف إجابات متأنية للأسئلة المعاصرة.", sw: "Soma makala za utafiti na uchunguze majibu makini kwa maswali ya kisasa.", fr: "Lisez des articles de recherche et des réponses réfléchies aux questions actuelles.", es: "Lee artículos de investigación y descubre respuestas reflexivas a preguntas actuales.", hi: "शोध लेख पढ़ें और आधुनिक प्रश्नों के विचारपूर्ण उत्तर जानें।", zh: "阅读研究文章，探索对当代问题的深入解答。" },
+      "Explore research": { ar: "استكشف البحوث", sw: "Chunguza utafiti", fr: "Explorer la recherche", es: "Explorar investigación", hi: "शोध देखें", zh: "探索研究" },
+      "Listen to Quran Recitations": { ar: "استمع إلى تلاوات القرآن", sw: "Sikiliza kisomo cha Quran", fr: "Écoutez des récitations du Coran", es: "Escucha recitaciones del Corán", hi: "क़ुरआन की तिलावत सुनें", zh: "聆听古兰经诵读" },
+      "Listen to clear Quran recitations and follow trusted reciters.": { ar: "استمع إلى تلاوات قرآنية واضحة وتتبع قراء موثوقين.", sw: "Sikiliza kisomo cha Quran kilicho wazi kutoka kwa wasomaji wanaoaminika.", fr: "Écoutez des récitations claires du Coran par des lecteurs de confiance.", es: "Escucha recitaciones claras del Corán de recitadores confiables.", hi: "विश्वसनीय क़ारियों की स्पष्ट क़ुरआन तिलावत सुनें।", zh: "聆听可信诵读者清晰的古兰经诵读。" },
+      "Start recitation": { ar: "ابدأ التلاوة", sw: "Anza kusikiliza", fr: "Écouter", es: "Escuchar", hi: "तिलावत सुनें", zh: "开始聆听" },
+      "Choose website language": { ar: "اختر لغة الموقع", sw: "Chagua lugha ya tovuti", fr: "Choisir la langue du site", es: "Elegir el idioma del sitio", hi: "वेबसाइट की भाषा चुनें", zh: "选择网站语言" },
+      "Advertisement": { ar: "الإعلان", sw: "Tangazo", fr: "Annonce", es: "Anuncio", hi: "विज्ञापन", zh: "广告" },
+      "Choose an advertisement": { ar: "اختر إعلانًا", sw: "Chagua tangazo", fr: "Choisir une annonce", es: "Elegir un anuncio", hi: "विज्ञापन चुनें", zh: "选择广告" },
+      "Featured platform content": { ar: "محتوى مميز", sw: "Maudhui yaliyochaguliwa", fr: "Contenu à la une", es: "Contenido destacado", hi: "विशेष सामग्री", zh: "精选内容" },
+      "Previous advertisement": { ar: "الإعلان السابق", sw: "Tangazo lililotangulia", fr: "Annonce précédente", es: "Anuncio anterior", hi: "पिछला विज्ञापन", zh: "上一条广告" },
+      "Next advertisement": { ar: "الإعلان التالي", sw: "Tangazo linalofuata", fr: "Annonce suivante", es: "Anuncio siguiente", hi: "अगला विज्ञापन", zh: "下一条广告" },
+      "Advertisement controls": { ar: "عناصر التحكم بالإعلانات", sw: "Vidhibiti vya matangazo", fr: "Commandes des annonces", es: "Controles de anuncios", hi: "विज्ञापन नियंत्रण", zh: "广告控件" },
+      "Clip navigation": { ar: "التنقل بين المقاطع", sw: "Urambazaji wa klipi", fr: "Navigation des clips", es: "Navegación de clips", hi: "क्लिप नेविगेशन", zh: "短片导航" },
+      "Clip actions": { ar: "إجراءات المقطع", sw: "Vitendo vya klipi", fr: "Actions du clip", es: "Acciones del clip", hi: "क्लिप क्रियाएँ", zh: "短片操作" },
+      "Choose a clip": { ar: "اختر مقطعًا", sw: "Chagua klipi", fr: "Choisir un clip", es: "Elegir un clip", hi: "क्लिप चुनें", zh: "选择短片" },
+      "Previous clip": { ar: "المقطع السابق", sw: "Klipi iliyotangulia", fr: "Clip précédent", es: "Clip anterior", hi: "पिछली क्लिप", zh: "上一条短片" },
+      "Next clip": { ar: "المقطع التالي", sw: "Klipi inayofuata", fr: "Clip suivant", es: "Clip siguiente", hi: "अगली क्लिप", zh: "下一条短片" },
+      "Play clip": { ar: "تشغيل المقطع", sw: "Cheza klipi", fr: "Lire le clip", es: "Reproducir clip", hi: "क्लिप चलाएँ", zh: "播放短片" },
+      "Clip selected": { ar: "تم اختيار المقطع", sw: "Klipi imechaguliwa", fr: "Clip sélectionné", es: "Clip seleccionado", hi: "क्लिप चुनी गई", zh: "已选择短片" },
+      "Close video": { ar: "إغلاق الفيديو", sw: "Funga video", fr: "Fermer la vidéo", es: "Cerrar video", hi: "वीडियो बंद करें", zh: "关闭视频" },
+      "Go to today": { ar: "الانتقال إلى تاريخ اليوم", sw: "Nenda kwa tarehe ya leo", fr: "Aller à aujourd’hui", es: "Ir a hoy", hi: "आज पर जाएँ", zh: "转到今天" },
+      "Previous month": { ar: "الشهر السابق", sw: "Mwezi uliopita", fr: "Mois précédent", es: "Mes anterior", hi: "पिछला महीना", zh: "上个月" },
+      "Next month": { ar: "الشهر التالي", sw: "Mwezi ujao", fr: "Mois suivant", es: "Mes siguiente", hi: "अगला महीना", zh: "下个月" },
+      "Hijri calendar dates": { ar: "تواريخ التقويم الهجري", sw: "Tarehe za kalenda ya Hijria", fr: "Dates du calendrier hégirien", es: "Fechas del calendario hiyri", hi: "हिजरी कैलेंडर की तारीखें", zh: "伊斯兰历日期" },
+      "RESEARCH": { ar: "البحث", sw: "UTAFITI", fr: "RECHERCHE", es: "INVESTIGACIÓN", hi: "अनुसंधान", zh: "研究" },
+      "NEWS": { ar: "الأخبار", sw: "HABARI", fr: "ACTUALITÉS", es: "NOTICIAS", hi: "समाचार", zh: "新闻" },
+      "Dive Deep into Scholarship": { ar: "تعمّق في المعرفة", sw: "Jifunze kwa kina", fr: "Approfondissez vos connaissances", es: "Profundiza en el conocimiento", hi: "ज्ञान का गहन अध्ययन करें", zh: "深入探索学术知识" },
+      "Stay Informed": { ar: "ابقَ على اطلاع", sw: "Pata habari za hivi punde", fr: "Restez informé", es: "Mantente informado", hi: "जानकारी से जुड़े रहें", zh: "了解最新资讯" },
+      "Explore trusted video lectures and written records covering history, science, and Islamic thought.": { ar: "استكشف محاضرات موثوقة وسجلات مكتوبة تتناول التاريخ والعلوم والفكر الإسلامي.", sw: "Chunguza mihadhara ya video na maandishi yanayoaminika kuhusu historia, sayansi na fikra za Kiislamu.", fr: "Découvrez des conférences vidéo et des textes fiables sur l’histoire, les sciences et la pensée islamique.", es: "Explora conferencias en video y textos confiables sobre historia, ciencia y pensamiento islámico.", hi: "इतिहास, विज्ञान और इस्लामी विचार पर विश्वसनीय वीडियो व्याख्यान और लेख देखें।", zh: "探索关于历史、科学和伊斯兰思想的可信视频讲座与文字资料。" },
+      "The latest stories from the Muslim world, delivered through engaging video reports.": { ar: "أحدث الأخبار من العالم الإسلامي عبر تقارير فيديو شيقة.", sw: "Habari za hivi punde kutoka ulimwengu wa Kiislamu kupitia ripoti za video.", fr: "Les dernières nouvelles du monde musulman à travers des reportages vidéo captivants.", es: "Las últimas noticias del mundo musulmán mediante reportajes en video.", hi: "दिलचस्प वीडियो रिपोर्टों के माध्यम से मुस्लिम दुनिया की ताज़ा ख़बरें।", zh: "通过精彩的视频报道了解穆斯林世界的最新消息。" },
+      "See more": { ar: "عرض المزيد", sw: "Tazama zaidi", fr: "Voir plus", es: "Ver más", hi: "और देखें", zh: "查看更多" },
+      "The History of Islamic Calligraphy": { ar: "تاريخ الخط الإسلامي", sw: "Historia ya calligraphy ya Kiislamu", fr: "Histoire de la calligraphie islamique", es: "Historia de la caligrafía islámica", hi: "इस्लामी सुलेख का इतिहास", zh: "伊斯兰书法史" },
+      "Understanding the Science of Hadith": { ar: "فهم علم الحديث", sw: "Kuelewa elimu ya Hadithi", fr: "Comprendre la science du hadith", es: "Comprender la ciencia del hadiz", hi: "हदीस विज्ञान को समझना", zh: "了解圣训学" },
+      "Architecture of the Golden Age": { ar: "عمارة العصر الذهبي", sw: "Usanifu wa zama za dhahabu", fr: "Architecture de l’âge d’or", es: "Arquitectura de la edad de oro", hi: "स्वर्ण युग की वास्तुकला", zh: "黄金时代的建筑" },
+      "Islamic Contributions to Mathematics": { ar: "إسهامات المسلمين في الرياضيات", sw: "Mchango wa Kiislamu katika hisabati", fr: "Contributions islamiques aux mathématiques", es: "Aportaciones islámicas a las matemáticas", hi: "गणित में इस्लामी योगदान", zh: "伊斯兰对数学的贡献" },
+      "Article": { ar: "مقالة", sw: "Makala", fr: "Article", es: "Artículo", hi: "लेख", zh: "文章" },
+      "Community": { ar: "المجتمع", sw: "Jamii", fr: "Communauté", es: "Comunidad", hi: "समुदाय", zh: "社区" },
+      "Culture": { ar: "الثقافة", sw: "Utamaduni", fr: "Culture", es: "Cultura", hi: "संस्कृति", zh: "文化" },
+      "Events": { ar: "الفعاليات", sw: "Matukio", fr: "Événements", es: "Eventos", hi: "कार्यक्रम", zh: "活动" },
+      "Islam Set to Become Largest Religion by Birthrate; Christianity Booms in Africa but Shrinks in U.S.": { ar: "الدين وتوقعات معدلات المواليد", sw: "Dini ya Islamu inatarajiwa kuwa kubwa zaidi kwa kiwango cha kuzaliwa", fr: "L’islam pourrait devenir la première religion par les naissances", es: "El islam podría ser la religión más numerosa por natalidad", hi: "जन्मदर के आधार पर इस्लाम सबसे बड़ा धर्म बन सकता है", zh: "按出生率预测，伊斯兰教将成为最大的宗教" },
+      "Islam in London Unstoppable! London Becomes the Most Religious City, Many Churches Are Empty": { ar: "نظرة على الحياة الدينية في لندن", sw: "Uislamu London wazidi kukua; London yawa jiji lenye dini zaidi", fr: "L’islam à Londres progresse, tandis que de nombreuses églises sont vides", es: "El islam crece en Londres mientras muchas iglesias están vacías", hi: "लंदन में इस्लाम का विस्तार, कई चर्च खाली", zh: "伦敦伊斯兰影响力增长，许多教堂空置" },
+      "Iran Responds to Trump’s warning: ‘We will absolutely NOT tolerate any aggression’": { ar: "إيران ترد على تحذير من ترامب", sw: "Iran yajibu onyo la Trump: haitavumilia uchokozi wowote", fr: "L’Iran répond à l’avertissement de Trump : aucune agression ne sera tolérée", es: "Irán responde a la advertencia de Trump: no tolerará ninguna agresión", hi: "ईरान ने ट्रंप की चेतावनी का जवाब दिया: किसी भी आक्रामकता को बर्दाश्त नहीं करेगा", zh: "伊朗回应特朗普警告：绝不容忍任何侵略" },
+      "AI Assistance": { ar: "مساعدة الذكاء الاصطناعي", sw: "Msaada wa AI", fr: "Assistance IA", es: "Asistencia de IA", hi: "AI सहायता", zh: "AI 助手" },
+      "Islamic learning assistant": { ar: "مساعد للتعلم الإسلامي", sw: "Msaidizi wa kujifunza Uislamu", fr: "Assistant d’apprentissage islamique", es: "Asistente de aprendizaje islámico", hi: "इस्लामी शिक्षा सहायक", zh: "伊斯兰学习助手" },
+      "Assalamu alaikum! Ask a question about Islamic learning.": { ar: "السلام عليكم! اطرح سؤالاً عن التعلم الإسلامي.", sw: "Assalamu alaikum! Uliza swali kuhusu masomo ya Kiislamu.", fr: "Assalamu alaikum ! Posez une question sur l’apprentissage de l’islam.", es: "¡Assalamu alaikum! Haz una pregunta sobre el aprendizaje islámico.", hi: "अस्सलामु अलैकुम! इस्लामी शिक्षा के बारे में प्रश्न पूछें।", zh: "愿平安与你同在！欢迎提问伊斯兰学习相关问题。" },
+      "Use this local learning assistant for general Islamic study guidance.": { ar: "استخدم مساعد التعلم المحلي هذا للإرشاد العام في الدراسة الإسلامية.", sw: "Tumia msaidizi huyu wa ndani kupata mwongozo wa jumla wa masomo ya Kiislamu.", fr: "Utilisez cet assistant local pour des conseils généraux sur l’étude de l’islam.", es: "Usa este asistente local para recibir orientación general sobre estudios islámicos.", hi: "इस स्थानीय सहायक का उपयोग इस्लामी अध्ययन के सामान्य मार्गदर्शन के लिए करें।", zh: "使用此本地学习助手获取伊斯兰学习的一般指导。" },
+      "Write a message": { ar: "اكتب رسالة", sw: "Andika ujumbe", fr: "Écrire un message", es: "Escribe un mensaje", hi: "संदेश लिखें", zh: "写消息" },
+      "Minimize chat": { ar: "تصغير المحادثة", sw: "Punguza mazungumzo", fr: "Réduire la discussion", es: "Minimizar chat", hi: "चैट छोटा करें", zh: "最小化聊天" },
+      "Send message": { ar: "إرسال الرسالة", sw: "Tuma ujumbe", fr: "Envoyer le message", es: "Enviar mensaje", hi: "संदेश भेजें", zh: "发送消息" },
+      "Watch report": { ar: "شاهد التقرير", sw: "Tazama ripoti", fr: "Regarder le reportage", es: "Ver reportaje", hi: "रिपोर्ट देखें", zh: "观看报道" },
+      "Ask anything...": { ar: "اسأل عن أي شيء...", sw: "Uliza chochote...", fr: "Posez une question...", es: "Pregunta lo que quieras...", hi: "कुछ भी पूछें...", zh: "随时提问..." },
+      "Welcome back": { ar: "مرحبًا بعودتك", sw: "Karibu tena", fr: "Bon retour", es: "Te damos la bienvenida", hi: "वापस स्वागत है", zh: "欢迎回来" },
+      "Sign in to continue learning and access your account.": { ar: "سجّل الدخول لمتابعة التعلم والوصول إلى حسابك.", sw: "Ingia ili uendelee kujifunza na kufikia akaunti yako.", fr: "Connectez-vous pour continuer à apprendre et accéder à votre compte.", es: "Inicia sesión para seguir aprendiendo y acceder a tu cuenta.", hi: "सीखना जारी रखने और अपने खाते तक पहुँचने के लिए साइन इन करें।", zh: "登录以继续学习并访问您的帐户。" },
+      "Open sign in": { ar: "افتح تسجيل الدخول", sw: "Fungua kuingia", fr: "Ouvrir la connexion", es: "Abrir inicio de sesión", hi: "साइन इन खोलें", zh: "打开登录" },
+      "Start learning today": { ar: "ابدأ التعلم اليوم", sw: "Anza kujifunza leo", fr: "Commencez à apprendre aujourd’hui", es: "Empieza a aprender hoy", hi: "आज ही सीखना शुरू करें", zh: "今天开始学习" },
+      "Create a free account to explore lessons, research, and more.": { ar: "أنشئ حسابًا مجانيًا لاستكشاف الدروس والأبحاث والمزيد.", sw: "Fungua akaunti ya bure ili kuchunguza masomo, tafiti na mengineyo.", fr: "Créez un compte gratuit pour explorer les cours, la recherche et plus encore.", es: "Crea una cuenta gratis para explorar lecciones, investigaciones y más.", hi: "पाठों, शोध और अन्य सामग्री को देखने के लिए मुफ़्त खाता बनाएँ।", zh: "创建免费帐户，探索课程、研究等内容。" },
+      "Create free account": { ar: "أنشئ حسابًا مجانيًا", sw: "Fungua akaunti ya bure", fr: "Créer un compte gratuit", es: "Crear cuenta gratis", hi: "मुफ़्त खाता बनाएँ", zh: "创建免费帐户" },
+      "Create Free Account": { ar: "أنشئ حسابًا مجانيًا", sw: "Fungua akaunti ya bure", fr: "Créer un compte gratuit", es: "Crear cuenta gratis", hi: "मुफ़्त खाता बनाएँ", zh: "创建免费帐户" },
+      "Join thousands of learners in deepening their understanding of Islam, free and open to everyone.": { ar: "انضم إلى آلاف المتعلمين لتعميق فهمهم للإسلام، مجانًا ومتاح للجميع.", sw: "Jiunge na maelfu ya wanafunzi kujifunza zaidi kuhusu Uislamu, bila malipo na kwa kila mtu.", fr: "Rejoignez des milliers d’apprenants pour approfondir l’islam, gratuitement et ouvert à tous.", es: "Únete a miles de estudiantes para profundizar en el islam, gratis y abierto a todos.", hi: "इस्लाम की समझ बढ़ाने के लिए हज़ारों शिक्षार्थियों से जुड़ें—निःशुल्क और सभी के लिए खुला।", zh: "加入数千名学习者，深入了解伊斯兰；免费向所有人开放。" },
+      "Create Account": { ar: "إنشاء حساب", sw: "Fungua akaunti", fr: "Créer un compte", es: "Crear cuenta", hi: "खाता बनाएँ", zh: "创建帐户" },
+      "Stay Updated": { ar: "ابقَ على اطلاع", sw: "Pata habari mpya", fr: "Restez informé", es: "Mantente al día", hi: "अपडेट रहें", zh: "获取最新消息" },
+      "Subscribe to our newsletter for new lessons, research, and news.": { ar: "اشترك في نشرتنا للحصول على دروس وأبحاث وأخبار جديدة.", sw: "Jiandikishe kupokea masomo, tafiti na habari mpya.", fr: "Abonnez-vous à notre lettre d’information pour recevoir cours, recherches et actualités.", es: "Suscríbete para recibir nuevas lecciones, investigaciones y noticias.", hi: "नए पाठों, शोध और समाचारों के लिए न्यूज़लेटर की सदस्यता लें।", zh: "订阅资讯，获取新课程、研究和新闻。" },
+      "Subscribe": { ar: "اشترك", sw: "Jisajili", fr: "S’abonner", es: "Suscribirse", hi: "सदस्यता लें", zh: "订阅" },
+      "Quick Links": { ar: "روابط سريعة", sw: "Viungo vya haraka", fr: "Liens rapides", es: "Enlaces rápidos", hi: "त्वरित लिंक", zh: "快速链接" },
+      "Resources": { ar: "المصادر", sw: "Rasilimali", fr: "Ressources", es: "Recursos", hi: "संसाधन", zh: "资源" },
+      "Islamic Calendar": { ar: "التقويم الإسلامي", sw: "Kalenda ya Kiislamu", fr: "Calendrier islamique", es: "Calendario islámico", hi: "इस्लामी कैलेंडर", zh: "伊斯兰历" },
+      "Short Clips": { ar: "مقاطع قصيرة", sw: "Klipi fupi", fr: "Clips courts", es: "Clips cortos", hi: "छोटी क्लिप", zh: "短片" },
+      "Research Library": { ar: "مكتبة البحوث", sw: "Maktaba ya utafiti", fr: "Bibliothèque de recherche", es: "Biblioteca de investigación", hi: "शोध पुस्तकालय", zh: "研究图书馆" },
+      "A comprehensive hub for Islamic education, research, and news. Bringing authentic knowledge to the world in English and Arabic.": { ar: "منصة شاملة للتعليم والبحوث والأخبار الإسلامية، تنقل المعرفة الأصيلة إلى العالم بالإنجليزية والعربية.", sw: "Kituo kamili cha elimu, utafiti na habari za Kiislamu, kinacholeta maarifa sahihi duniani kwa Kiingereza na Kiarabu.", fr: "Un centre complet d’éducation, de recherche et d’actualités islamiques, diffusant un savoir authentique en anglais et en arabe.", es: "Un centro integral de educación, investigación y noticias islámicas que comparte conocimiento auténtico en inglés y árabe.", hi: "इस्लामी शिक्षा, शोध और समाचार का व्यापक केंद्र, जो प्रामाणिक ज्ञान अंग्रेज़ी और अरबी में दुनिया तक पहुँचाता है।", zh: "集伊斯兰教育、研究和新闻于一体，以英语和阿拉伯语向世界传播可靠知识。" },
+      "Username": { ar: "اسم المستخدم", sw: "Jina la mtumiaji", fr: "Nom d’utilisateur", es: "Nombre de usuario", hi: "उपयोगकर्ता नाम", zh: "用户名" },
+      "Password": { ar: "كلمة المرور", sw: "Nenosiri", fr: "Mot de passe", es: "Contraseña", hi: "पासवर्ड", zh: "密码" },
+      "Remember me": { ar: "تذكرني", sw: "Nikumbuke", fr: "Se souvenir de moi", es: "Recordarme", hi: "मुझे याद रखें", zh: "记住我" },
+      "Forgot Password?": { ar: "هل نسيت كلمة المرور؟", sw: "Umesahau nenosiri?", fr: "Mot de passe oublié ?", es: "¿Olvidaste tu contraseña?", hi: "पासवर्ड भूल गए?", zh: "忘记密码？" },
+      "Submit": { ar: "إرسال", sw: "Tuma", fr: "Envoyer", es: "Enviar", hi: "जमा करें", zh: "提交" },
+      "Full name": { ar: "الاسم الكامل", sw: "Jina kamili", fr: "Nom complet", es: "Nombre completo", hi: "पूरा नाम", zh: "姓名" },
+      "Email address": { ar: "البريد الإلكتروني", sw: "Anwani ya barua pepe", fr: "Adresse e-mail", es: "Correo electrónico", hi: "ईमेल पता", zh: "电子邮件地址" },
+      "Sign Up": { ar: "إنشاء حساب", sw: "Jisajili", fr: "S’inscrire", es: "Registrarse", hi: "साइन अप", zh: "注册" }
+    };
+
+    function translateText(text, language, arabicFallback) {
+      const source = String(text || "").trim().replace(/\s+/g, " ");
+      const translations = languageTranslations[source];
+      if (language === "en") return source;
+      if (translations && translations[language]) return translations[language];
+      if (language === "ar" && arabicFallback) return arabicFallback;
+      return source;
+    }
+
+    const heroSlides = [
+      {
+        image: "Education.jpg",
+        title: { en: "Education", ar: "التعليم" },
+        target: "#education"
+      },
+      {
+        image: "research-wallpaper.jpg",
+        title: { en: "Research", ar: "البحث" },
+        target: "#research"
+      },
+      {
+        image: "news-wallpaper.jpg",
+        title: { en: "News", ar: "الأخبار" },
+        target: "#news"
+      }
+    ];
+    const heroCategory = document.getElementById("heroCategory");
+    const heroCategoryLabel = document.getElementById("heroCategoryLabel");
+    const heroDots = Array.from(document.querySelectorAll(".hero-dot"));
+    const heroWallpapers = Array.from(document.querySelectorAll(".hero-wallpaper"));
+    let activeHeroSlide = 0;
+    let activeWallpaper = 0;
+    let heroTimer;
+
+    // The wallpaper is linked to the slide's data, not to the button's visible name.
+    // Keep two layers so the background can cross-fade smoothly.
+    if (heroWallpapers.length < 2) {
+      console.error("Hero slideshow needs two .hero-wallpaper elements.");
+    }
+
+    heroCategory.addEventListener("animationend", function () {
+      heroCategory.classList.remove("is-changing");
+    });
+
+    if (heroWallpapers.length >= 2 && heroSlides.length > 0) {
+      heroWallpapers[0].style.backgroundImage = 'url("' + heroSlides[0].image + '")';
+      heroWallpapers[1].style.backgroundImage = 'url("' + heroSlides[0].image + '")';
+    }
+
+    function showHeroSlide(index) {
+      // Ignore invalid slide numbers instead of breaking the whole script.
+      if (!Number.isInteger(index) || index < 0 || index >= heroSlides.length) {
+        return;
+      }
+
+      const slide = heroSlides[index];
+      const slideChanged = index !== activeHeroSlide;
+
+      if (slideChanged && heroWallpapers.length >= 2) {
+        const nextWallpaper = 1 - activeWallpaper;
+        heroWallpapers[nextWallpaper].style.backgroundImage =
+          'url("' + slide.image + '")';
+        heroWallpapers[nextWallpaper].classList.add("is-active");
+        heroWallpapers[activeWallpaper].classList.remove("is-active");
+        activeWallpaper = nextWallpaper;
+
+        heroCategory.classList.remove("is-changing");
+        void heroCategory.offsetWidth;
+        heroCategory.classList.add("is-changing");
+      }
+
+      activeHeroSlide = index;
+      heroCategory.href = slide.target;
+      heroCategoryLabel.textContent = translateText(slide.title.en, currentLanguage, slide.title.ar);
+
+      heroDots.forEach(function (dot) {
+        // data-slide is the stable identifier. Changing button text or aria-label
+        // will not affect which wallpaper is displayed.
+        const dotIndex = Number(dot.dataset.slide);
+        const isActive = dotIndex === index;
+        dot.classList.toggle("is-active", isActive);
+        dot.setAttribute("aria-pressed", String(isActive));
+
+        if (Number.isInteger(dotIndex) && heroSlides[dotIndex]) {
+          dot.setAttribute(
+            "aria-label",
+            translateText(
+              heroSlides[dotIndex].title.en,
+              currentLanguage,
+              heroSlides[dotIndex].title.ar
+            )
+          );
+        }
+      });
+    }
+
+    function startHeroTimer() {
+      window.clearInterval(heroTimer);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        heroTimer = window.setInterval(function () {
+          showHeroSlide((activeHeroSlide + 1) % heroSlides.length);
+        }, 7000);
+      }
+    }
+
+    heroDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        // Use data-slide, never the visible button name or aria-label.
+        showHeroSlide(Number(dot.dataset.slide));
+        startHeroTimer();
+      });
+    });
+
+    showHeroSlide(0);
+    startHeroTimer();
+
+    const platformAdSlides = [
+      {
+        image: "Education.jpg",
+        title: { en: "Explore Islamic Learning", ar: "اكتشف التعلم الإسلامي" },
+        description: {
+          en: "Build your knowledge with guided lessons rooted in the Quran and Sunnah.",
+          ar: "ابنِ معرفتك بدروس موجهة مستمدة من القرآن والسنة."
+        },
+        linkText: { en: "Explore education", ar: "استكشف التعليم" },
+        target: "#education"
+      },
+      {
+        image: "Research.jpg",
+        title: { en: "Discover Islamic Research", ar: "اكتشف البحوث الإسلامية" },
+        description: {
+          en: "Read research articles and explore thoughtful answers to modern questions.",
+          ar: "اقرأ مقالات بحثية واستكشف إجابات متأنية للأسئلة المعاصرة."
+        },
+        linkText: { en: "Explore research", ar: "استكشف البحوث" },
+        target: "#research"
+      },
+      {
+        image: "quran.jpg",
+        title: { en: "Listen to Quran Recitations", ar: "استمع إلى تلاوات القرآن" },
+        description: {
+          en: "Listen to clear Quran recitations and follow trusted reciters.",
+          ar: "استمع إلى تلاوات قرآنية واضحة وتتبع قراء موثوقين."
+        },
+        linkText: { en: "Start recitation", ar: "ابدأ التلاوة" },
+        target: "Quran.html"
+      }
+    ];
+    const platformAdCard = document.getElementById("platformAdCard");
+    const platformAdImage = document.getElementById("platformAdImage");
+    const platformAdTitle = document.getElementById("platformAdTitle");
+    const platformAdDescription = document.getElementById("platformAdDescription");
+    const platformAdLink = document.getElementById("platformAdLink");
+    const platformAdCount = document.getElementById("platformAdCount");
+    const platformAdPrevious = document.getElementById("platformAdPrevious");
+    const platformAdNext = document.getElementById("platformAdNext");
+    const platformAdDots = Array.from(document.querySelectorAll(".platform-ad-dot"));
+    const platformAdPagination = document.getElementById("platformAdPagination");
+    let activePlatformAd = 0;
+    let platformAdTimer;
+
+    function showPlatformAd(index) {
+      activePlatformAd = (index + platformAdSlides.length) % platformAdSlides.length;
+      const slide = platformAdSlides[activePlatformAd];
+      const language = currentLanguage;
+
+      platformAdImage.src = slide.image;
+      platformAdImage.alt = "";
+      platformAdTitle.textContent = translateText(slide.title.en, language, slide.title.ar);
+      platformAdDescription.textContent = translateText(slide.description.en, language, slide.description.ar);
+      platformAdLink.textContent = translateText(slide.linkText.en, language, slide.linkText.ar);
+      platformAdLink.href = slide.target;
+      platformAdCount.textContent =
+        (activePlatformAd + 1) + " / " + platformAdSlides.length;
+      platformAdDots.forEach(function (dot, dotIndex) {
+        const isActive = dotIndex === activePlatformAd;
+        dot.classList.toggle("is-active", isActive);
+        dot.setAttribute("aria-pressed", String(isActive));
+        dot.setAttribute(
+          "aria-label",
+          translateText("Advertisement", language, "الإعلان") + " " + (dotIndex + 1)
+        );
+      });
+      platformAdPagination.setAttribute(
+        "aria-label",
+        translateText("Choose an advertisement", language, "اختر إعلانًا")
+      );
+      platformAdCard.setAttribute(
+        "aria-label",
+        translateText("Featured platform content", language, "محتوى مميز")
+      );
+      platformAdPrevious.setAttribute(
+        "aria-label",
+        translateText("Previous advertisement", language, "الإعلان السابق")
+      );
+      platformAdNext.setAttribute(
+        "aria-label",
+        translateText("Next advertisement", language, "الإعلان التالي")
+      );
+      platformAdCard.querySelector(".platform-ad-controls").setAttribute(
+        "aria-label",
+        translateText("Advertisement controls", language, "عناصر التحكم بالإعلانات")
+      );
+    }
+
+    function startPlatformAdTimer() {
+      window.clearInterval(platformAdTimer);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        platformAdTimer = window.setInterval(function () {
+          showPlatformAd(activePlatformAd + 1);
+        }, 6500);
+      }
+    }
+
+    platformAdPrevious.addEventListener("click", function () {
+      showPlatformAd(activePlatformAd - 1);
+      startPlatformAdTimer();
+    });
+
+    platformAdNext.addEventListener("click", function () {
+      showPlatformAd(activePlatformAd + 1);
+      startPlatformAdTimer();
+    });
+
+    platformAdDots.forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        showPlatformAd(Number(dot.getAttribute("data-slide")));
+        startPlatformAdTimer();
+      });
+    });
+
+    platformAdCard.addEventListener("mouseenter", function () {
+      window.clearInterval(platformAdTimer);
+    });
+
+    platformAdCard.addEventListener("mouseleave", startPlatformAdTimer);
+
+    platformAdCard.addEventListener("focusin", function () {
+      window.clearInterval(platformAdTimer);
+    });
+
+    platformAdCard.addEventListener("focusout", function (event) {
+      if (!platformAdCard.contains(event.relatedTarget)) {
+        startPlatformAdTimer();
+      }
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        window.clearInterval(platformAdTimer);
+      } else if (!platformAdCard.matches(":hover") && !platformAdCard.contains(document.activeElement)) {
+        startPlatformAdTimer();
+      }
+    });
+
+    showPlatformAd(0);
+    startPlatformAdTimer();
+
+
+    const platformClipActions = document.querySelector(".platform-clip-actions");
+    const platformClipVideo = document.getElementById("platformClipVideo");
+    const platformClipSource = platformClipVideo.querySelector("source");
+    const platformClipPrevious = document.getElementById("platformClipPrevious");
+    const platformClipNext = document.getElementById("platformClipNext");
+    const platformClipLike = document.querySelector(".platform-clip-like");
+    const platformClipLikeCount = document.getElementById("platformClipLikeCount");
+    const platformClipSave = document.querySelector(".platform-clip-save");
+    const platformClipSaveCount = document.getElementById("platformClipSaveCount");
+    const platformClipStatus = document.getElementById("platformClipStatus");
+    const platformClipButtons = Array.from(
+      document.querySelectorAll(".platform-clip-dot")
+    );
+    const platformClipSlides = [
+      { number: 1, source: "29e26d77a05d63c7e9786f52790f41ee.mp4" },
+      { number: 2, source: "371d666410ffd5e15e198b545535afa9.mp4" },
+      { number: 3, source: "mennatallah ramadhan.mp4" },
+      { number: 4, source: "446f704f74e14e0ca695e777c3ec7fa8.mp4" },
+      { number: 5, source: "12091531e4332174c4cda8ea84e06a1f.mp4" },
+      { number: 6, source: "Shekh bilal seif.mp4" },
+      { number: 7, source: "research2.mp4" },
+      { number: 8, source: "طالب العلم - أحمد بوخاطر  Ahmed Bukhatir من أجمل الأناشيد - Arabic Music Video.mp4" },
+      { number: 9, source: "سورة الأعراف بصوت اطفل المرحوم بلال غازي.mp4" }
+    ];
+    let platformClipAnimationTimer;
+    const platformClipEngagement = platformClipSlides.map(function () {
+      return { liked: false, saved: false };
+    });
+
+    function getCurrentPlatformClipIndex() {
+      return platformClipSlides.findIndex(function (slide) {
+        return new URL(slide.source, document.baseURI).href === platformClipSource.src;
+      });
+    }
+
+    function updatePlatformClipEngagement(slideIndex) {
+      const engagement = platformClipEngagement[slideIndex];
+      platformClipLike.setAttribute("aria-pressed", String(engagement.liked));
+      platformClipSave.setAttribute("aria-pressed", String(engagement.saved));
+      platformClipLikeCount.textContent = engagement.liked ? "1" : "0";
+      platformClipSaveCount.textContent = engagement.saved ? "1" : "0";
+    }
+
+    function updatePlatformClipControls(language) {
+      platformClipActions.setAttribute(
+        "aria-label",
+        translateText("Clip navigation", language, "التنقل بين المقاطع")
+      );
+      platformClipActions.children[0].setAttribute(
+        "aria-label",
+        translateText("Clip actions", language, "إجراءات المقطع")
+      );
+      platformClipActions.children[1].setAttribute(
+        "aria-label",
+        translateText("Choose a clip", language, "اختر مقطعًا")
+      );
+      const isClipLiked = platformClipLike.getAttribute("aria-pressed") === "true";
+      const likeCount = platformClipLikeCount.textContent;
+      platformClipLike.setAttribute(
+        "aria-label",
+        language === "ar"
+          ? (isClipLiked ? "إلغاء الإعجاب بالمقطع، " : "أعجبني المقطع، ") + likeCount
+          : (isClipLiked ? "Unlike clip, " : "Like clip, ") + likeCount
+      );
+      const isClipSaved = platformClipSave.getAttribute("aria-pressed") === "true";
+      const saveCount = platformClipSaveCount.textContent;
+      platformClipSave.setAttribute(
+        "aria-label",
+        language === "ar"
+          ? (isClipSaved ? "إزالة حفظ المقطع، " : "حفظ المقطع، ") + saveCount
+          : (isClipSaved ? "Remove saved clip, " : "Save clip, ") + saveCount
+      );
+      platformClipPrevious.setAttribute(
+        "aria-label",
+        translateText("Previous clip", language, "المقطع السابق")
+      );
+      platformClipNext.setAttribute(
+        "aria-label",
+        translateText("Next clip", language, "المقطع التالي")
+      );
+
+      platformClipButtons.forEach(function (button) {
+        const slideIndex = Number(button.getAttribute("data-clip-slide"));
+        const clipNumber = platformClipSlides[slideIndex].number;
+        button.setAttribute(
+          "aria-label",
+          translateText("Play clip", language, "تشغيل المقطع") + " " + clipNumber
+        );
+      });
+    }
+
+    function syncPlatformClipDots() {
+      const currentSource = platformClipSource.src;
+      const activeIndex = platformClipSlides.findIndex(function (slide) {
+        return new URL(slide.source, document.baseURI).href === currentSource;
+      });
+
+      if (activeIndex === -1) {
+        console.error("No clip navigation dot matches the current video.", currentSource);
+        return;
+      }
+
+      platformClipButtons.forEach(function (button, index) {
+        const isActive = index === activeIndex;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    function showAdjacentPlatformClip(direction) {
+      const currentIndex = getCurrentPlatformClipIndex();
+
+      if (currentIndex === -1) {
+        console.error("No clip navigation dot matches the current video.", platformClipSource.src);
+        return;
+      }
+
+      const nextIndex = (currentIndex + direction + platformClipSlides.length) % platformClipSlides.length;
+      showPlatformClip(nextIndex, direction);
+    }
+
+    function animatePlatformClip(direction) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      window.clearTimeout(platformClipAnimationTimer);
+      platformClipVideo.classList.remove("is-changing-next", "is-changing-previous");
+      void platformClipVideo.offsetWidth;
+
+      const animationClass = direction > 0 ? "is-changing-next" : "is-changing-previous";
+      platformClipVideo.classList.add(animationClass);
+      platformClipAnimationTimer = window.setTimeout(function () {
+        platformClipVideo.classList.remove(animationClass);
+      }, 450);
+    }
+
+    function showPlatformClip(slideIndex, direction) {
+      if (!Number.isInteger(slideIndex) || slideIndex < 0 || slideIndex >= platformClipSlides.length) {
+        console.error("Invalid clip slide index:", slideIndex);
+        return;
+      }
+
+      const currentIndex = getCurrentPlatformClipIndex();
+      if (currentIndex !== -1 && currentIndex !== slideIndex) {
+        animatePlatformClip(direction || (slideIndex > currentIndex ? 1 : -1));
+      }
+
+      const slide = platformClipSlides[slideIndex];
+      platformClipSource.src = slide.source;
+      platformClipVideo.load();
+      syncPlatformClipDots();
+      updatePlatformClipEngagement(slideIndex);
+      updatePlatformClipControls(currentLanguage);
+
+      platformClipStatus.textContent =
+        translateText("Clip selected", currentLanguage, "تم اختيار المقطع") + " " + slide.number + ".";
+
+      platformClipVideo.play().catch(function (error) {
+        if (error.name !== "AbortError") {
+          console.error("Unable to play the selected clip.", error);
+        }
+      });
+    }
+
+    platformClipButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        showPlatformClip(Number(button.getAttribute("data-clip-slide")));
+      });
+    });
+
+    platformClipLike.addEventListener("click", function () {
+      const currentIndex = getCurrentPlatformClipIndex();
+      if (currentIndex === -1) {
+        console.error("No clip is selected for liking.");
+        return;
+      }
+      platformClipEngagement[currentIndex].liked = !platformClipEngagement[currentIndex].liked;
+      updatePlatformClipEngagement(currentIndex);
+      updatePlatformClipControls(currentLanguage);
+    });
+
+    platformClipSave.addEventListener("click", function () {
+      const currentIndex = getCurrentPlatformClipIndex();
+      if (currentIndex === -1) {
+        console.error("No clip is selected for saving.");
+        return;
+      }
+      platformClipEngagement[currentIndex].saved = !platformClipEngagement[currentIndex].saved;
+      updatePlatformClipEngagement(currentIndex);
+      updatePlatformClipControls(currentLanguage);
+    });
+
+    platformClipPrevious.addEventListener("click", function () {
+      showAdjacentPlatformClip(-1);
+    });
+    platformClipNext.addEventListener("click", function () {
+      showAdjacentPlatformClip(1);
+    });
+
+    platformClipVideo.addEventListener("loadedmetadata", syncPlatformClipDots);
+    platformClipVideo.addEventListener("playing", syncPlatformClipDots);
+    document.addEventListener("fullscreenchange", function () {
+      platformClipVideo.controls = document.fullscreenElement === platformClipVideo;
+    });
+    updatePlatformClipControls(currentLanguage);
+    showPlatformClip(0);
+
+    function changeLanguage(language) {
+      if (!Object.prototype.hasOwnProperty.call(languageNames, language)) {
+        console.error("Unsupported website language:", language);
+        return;
+      }
+      currentLanguage = language;
+      try {
+        localStorage.setItem("islamicWorldLanguage", language);
+      } catch (error) {
+        console.warn("Could not save the selected language.", error);
+      }
+      updatePlatformClipControls(language);
+      showHeroSlide(activeHeroSlide);
+      showPlatformAd(activePlatformAd);
+      document.querySelector(".chat-widget").setAttribute(
+        "aria-label",
+        translateText(
+          "AI Assistance",
+          language,
+          document.querySelector(".chat-widget").getAttribute("data-ar-label")
+        )
+      );
+      document.querySelectorAll(".news-video-play").forEach(function (button) {
+        button.setAttribute(
+          "aria-label",
+          translateText("Watch report", language, "شاهد التقرير")
+        );
+      });
+      document.querySelectorAll(".news-video-close").forEach(function (button) {
+        button.setAttribute(
+          "aria-label",
+          translateText("Close video", language, "إغلاق الفيديو")
+        );
+      });
+
+
+      /* Badili HTML language */
+
+      document.documentElement.lang =
+        language;
+
+
+      /* Badili direction */
+
+      if (language === "ar") {
+
+        document.documentElement.dir = "rtl";
+
+      } else {
+
+        document.documentElement.dir = "ltr";
+
+      }
+
+
+      /* Badili maandishi yote */
+
+      document
+        .querySelectorAll("[data-en]")
+        .forEach(function (element) {
+          element.textContent = translateText(
+            element.getAttribute("data-en"),
+            language,
+            element.getAttribute("data-ar")
+          );
+        });
+
+      document.getElementById("heroTitleFirst").textContent =
+        translateText("Discover the Beauty of Islamic", language, "اكتشف جمال المعرفة");
+      document.getElementById("heroTitleSecond").textContent =
+        translateText("Knowledge", language, "الإسلامية");
+
+
+      /* Badili placeholder */
+
+      const searchInput =
+        document.getElementById("searchInput");
+
+
+      searchInput.placeholder = translateText(
+        searchInput.getAttribute("data-placeholder-en"),
+        language,
+        searchInput.getAttribute("data-placeholder-ar")
+      );
+
+
+      /* Badili language button */
+      languageText.textContent = languageNames[language];
+      languageBtn.setAttribute(
+        "aria-label",
+        translateText("Choose website language", language, "اختر لغة الموقع")
+      );
+      languagePicker.querySelector(".language-menu").setAttribute(
+        "aria-label",
+        translateText("Choose website language", language, "اختر لغة الموقع")
+      );
+      languageBtn.setAttribute("aria-expanded", String(languagePicker.classList.contains("is-open")));
+      languageOptions.forEach(function (option) {
+        option.setAttribute("aria-selected", String(option.getAttribute("data-language") === language));
+      });
+
+      document.querySelectorAll("[data-placeholder-en]").forEach(function (input) {
+        input.placeholder = translateText(
+          input.getAttribute("data-placeholder-en"),
+          language,
+          input.getAttribute("data-placeholder-ar")
+        );
+      });
+
+      const chatInput = document.getElementById("chatInput");
+      chatInput.placeholder = translateText(
+        chatInput.getAttribute("data-placeholder-en"),
+        language,
+        chatInput.getAttribute("data-placeholder-ar")
+      );
+      document.getElementById("chatMinimize").setAttribute(
+        "aria-label",
+        translateText("Minimize chat", language, "تصغير المحادثة")
+      );
+      document.querySelector(".chat-compose button").setAttribute(
+        "aria-label",
+        translateText("Send message", language, "إرسال الرسالة")
+      );
+
+      if (typeof renderIslamicCalendar === "function") {
+        renderIslamicCalendar();
+      }
+
+    }
+
+    const hijriCalendarFormatter = new Intl.DateTimeFormat(
+      "en-u-ca-islamic-umalqura-nu-latn",
+      { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }
+    );
+
+    function getTodayUtc() {
+      const today = new Date();
+      return new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate(), 12));
+    }
+
+    let calendarViewDate = getTodayUtc();
+
+    function getHijriDateParts(date, language) {
+      const locale = (languageLocales[language] || "en") + "-u-ca-islamic-umalqura-nu-latn";
+      const parts = new Intl.DateTimeFormat(locale, {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "UTC"
+      }).formatToParts(date);
+
+      return {
+        day: Number(parts.find(function (part) { return part.type === "day"; }).value),
+        month: parts.find(function (part) { return part.type === "month"; }).value,
+        year: parts.find(function (part) { return part.type === "year"; }).value,
+        monthKey: hijriCalendarFormatter.formatToParts(date)
+          .filter(function (part) { return part.type === "month" || part.type === "year"; })
+          .map(function (part) { return part.value; })
+          .join("-")
+      };
+    }
+
+    function getHijriMonthStart(date) {
+      const target = hijriCalendarFormatter.formatToParts(date)
+        .filter(function (part) { return part.type === "month" || part.type === "year"; })
+        .map(function (part) { return part.value; })
+        .join("-");
+
+      for (let offset = -35; offset <= 35; offset += 1) {
+        const candidate = new Date(date);
+        candidate.setUTCDate(candidate.getUTCDate() + offset);
+        const parts = hijriCalendarFormatter.formatToParts(candidate);
+        const day = Number(parts.find(function (part) { return part.type === "day"; }).value);
+        const monthKey = parts
+          .filter(function (part) { return part.type === "month" || part.type === "year"; })
+          .map(function (part) { return part.value; })
+          .join("-");
+
+        if (monthKey === target && day === 1) {
+          return candidate;
+        }
+      }
+
+      throw new Error("Unable to determine the start of the Hijri month.");
+    }
+
+    function renderIslamicCalendar() {
+      const monthElement = document.getElementById("calendarMonth");
+      const weekdaysElement = document.getElementById("calendarWeekdays");
+      const daysElement = document.getElementById("calendarDays");
+      const language = currentLanguage;
+      document.getElementById("calendarEra").textContent = language === "ar" ? "هـ" : "AH";
+      const today = getTodayUtc();
+      const todayButton = document.getElementById("calendarToday");
+      todayButton.textContent = new Intl.DateTimeFormat(
+        languageLocales[language] || "en",
+        { day: "numeric", month: "short", timeZone: "UTC" }
+      ).format(today);
+      todayButton.setAttribute(
+        "aria-label",
+        translateText("Go to today", language, "الانتقال إلى تاريخ اليوم")
+      );
+      document.getElementById("calendarPrevious").setAttribute(
+        "aria-label",
+        translateText("Previous month", language, "الشهر السابق")
+      );
+      document.getElementById("calendarNext").setAttribute(
+        "aria-label",
+        translateText("Next month", language, "الشهر التالي")
+      );
+      daysElement.setAttribute(
+        "aria-label",
+        translateText("Hijri calendar dates", language, "تواريخ التقويم الهجري")
+      );
+      const monthStart = getHijriMonthStart(calendarViewDate);
+      const monthParts = getHijriDateParts(monthStart, language);
+      const monthEnd = new Date(monthStart);
+      monthEnd.setUTCDate(monthEnd.getUTCDate() + 30);
+
+      monthElement.textContent = monthParts.month + " " + monthParts.year;
+
+      const weekdayFormatter = new Intl.DateTimeFormat(
+        languageLocales[language] || "en",
+        { weekday: "short", timeZone: "UTC" }
+      );
+      weekdaysElement.replaceChildren();
+      for (let weekday = 0; weekday < 7; weekday += 1) {
+        const date = new Date(Date.UTC(2023, 0, 1 + weekday, 12));
+        const label = document.createElement("span");
+        label.textContent = weekdayFormatter.format(date);
+        weekdaysElement.appendChild(label);
+      }
+
+      daysElement.replaceChildren();
+      const leadingDays = monthStart.getUTCDay();
+      const todayKey = today.getUTCFullYear() + "-" + today.getUTCMonth() + "-" + today.getUTCDate();
+      const monthKey = monthParts.monthKey;
+      let renderedDays = 0;
+
+      for (let dayOffset = 0; dayOffset < leadingDays; dayOffset += 1) {
+        const emptyDay = document.createElement("span");
+        emptyDay.className = "calendar-day calendar-day-empty";
+        emptyDay.setAttribute("aria-hidden", "true");
+        daysElement.appendChild(emptyDay);
+        renderedDays += 1;
+      }
+
+      for (let date = new Date(monthStart); date <= monthEnd; date.setUTCDate(date.getUTCDate() + 1)) {
+        const parts = getHijriDateParts(date, language);
+        if (parts.monthKey !== monthKey) {
+          break;
+        }
+
+        const dayElement = document.createElement("span");
+        const gregorianKey = date.getUTCFullYear() + "-" + date.getUTCMonth() + "-" + date.getUTCDate();
+        dayElement.className = "calendar-day";
+        if (gregorianKey === todayKey) {
+          dayElement.classList.add("calendar-day-today");
+          dayElement.setAttribute("aria-current", "date");
+        }
+        dayElement.setAttribute("role", "gridcell");
+
+        const hijriDay = document.createElement("span");
+        hijriDay.className = "calendar-hijri-day";
+        hijriDay.textContent = String(parts.day);
+        const gregorianDay = document.createElement("span");
+        gregorianDay.className = "calendar-gregorian-day";
+        gregorianDay.textContent = String(date.getUTCDate());
+        dayElement.append(hijriDay, gregorianDay);
+        daysElement.appendChild(dayElement);
+        renderedDays += 1;
+      }
+
+      while (renderedDays % 7 !== 0) {
+        const emptyDay = document.createElement("span");
+        emptyDay.className = "calendar-day calendar-day-empty";
+        emptyDay.setAttribute("aria-hidden", "true");
+        daysElement.appendChild(emptyDay);
+        renderedDays += 1;
+      }
+    }
+
+    document.getElementById("calendarPrevious").addEventListener("click", function () {
+      calendarViewDate = getHijriMonthStart(calendarViewDate);
+      calendarViewDate.setUTCDate(calendarViewDate.getUTCDate() - 1);
+      renderIslamicCalendar();
+    });
+
+    document.getElementById("calendarNext").addEventListener("click", function () {
+      calendarViewDate = getHijriMonthStart(calendarViewDate);
+      calendarViewDate.setUTCDate(calendarViewDate.getUTCDate() + 35);
+      renderIslamicCalendar();
+    });
+
+    document.getElementById("calendarToday").addEventListener("click", function () {
+      calendarViewDate = getTodayUtc();
+      renderIslamicCalendar();
+    });
+
+    document.querySelectorAll(".news-library-card").forEach(function (card) {
+      const playButton = card.querySelector(".news-video-play");
+      const closeButton = card.querySelector(".news-video-close");
+      const poster = card.querySelector(".news-video-poster");
+      const iframe = card.querySelector("iframe");
+      const categoryButton = card.querySelector(".news-category");
+      const videoLabel = translateText("Watch report", currentLanguage, "شاهد التقرير");
+      const closeLabel = translateText("Close video", currentLanguage, "إغلاق الفيديو");
+      playButton.setAttribute("aria-label", videoLabel);
+      closeButton.setAttribute("aria-label", closeLabel);
+
+      playButton.addEventListener("click", function () {
+        const videoUrl = iframe.getAttribute("data-src");
+        if (!videoUrl) {
+          console.error("News video is missing its embed URL.");
+          return;
+        }
+
+        if (!navigator.onLine) {
+          iframe.hidden = true;
+          poster.hidden = false;
+          playButton.hidden = false;
+          playButton.setAttribute("aria-expanded", "false");
+          closeButton.hidden = true;
+          categoryButton.hidden = false;
+          if (!poster.src.includes("news-wallpaper.jpg")) {
+            poster.src = "news-wallpaper.jpg";
+          }
+          return;
+        }
+
+        document.querySelectorAll(".news-library-card.is-playing").forEach(function (playingCard) {
+          if (playingCard !== card) {
+            const playingIframe = playingCard.querySelector("iframe");
+            const playingPoster = playingCard.querySelector(".news-video-poster");
+            const playingPlay = playingCard.querySelector(".news-video-play");
+            const playingClose = playingCard.querySelector(".news-video-close");
+            const playingCategory = playingCard.querySelector(".news-category");
+            playingCard.classList.remove("is-playing");
+            playingIframe.removeAttribute("src");
+            playingIframe.hidden = true;
+            playingPoster.hidden = false;
+            playingPlay.hidden = false;
+            playingPlay.setAttribute("aria-expanded", "false");
+            playingClose.hidden = true;
+            playingCategory.hidden = false;
+          }
+        });
+
+        poster.hidden = true;
+        playButton.hidden = true;
+        categoryButton.hidden = true;
+        card.classList.add("is-playing");
+        iframe.src = videoUrl + "?autoplay=1&rel=0";
+        iframe.hidden = false;
+        playButton.setAttribute("aria-expanded", "true");
+        closeButton.hidden = false;
+        categoryButton.hidden = true;
+        closeButton.focus();
+      });
+
+      closeButton.addEventListener("click", function () {
+        iframe.removeAttribute("src");
+        card.classList.remove("is-playing");
+        iframe.hidden = true;
+        poster.hidden = false;
+        playButton.hidden = false;
+        playButton.setAttribute("aria-expanded", "false");
+        closeButton.hidden = true;
+        categoryButton.hidden = false;
+        playButton.focus();
+      });
+    });
+
+    const chatPanel = document.getElementById("chatPanel");
+    const chatLauncher = document.getElementById("chatLauncher");
+    const chatInput = document.getElementById("chatInput");
+
+    function minimizeChat() {
+      chatPanel.hidden = true;
+      chatLauncher.hidden = false;
+      chatLauncher.setAttribute("aria-expanded", "false");
+      chatLauncher.focus();
+    }
+
+    chatLauncher.addEventListener("click", function () {
+      chatPanel.hidden = false;
+      chatLauncher.hidden = true;
+      chatLauncher.setAttribute("aria-expanded", "true");
+      chatInput.focus();
+    });
+
+    document.getElementById("chatMinimize").addEventListener("click", minimizeChat);
+
+    function getLocalAssistantAnswer(question) {
+      const normalizedQuestion = question.toLowerCase();
+
+      if (/salam|peace|greeting|السلام/.test(normalizedQuestion)) {
+        return currentLanguage === "ar"
+          ? "وعليكم السلام ورحمة الله وبركاته. اطرح سؤالاً عاماً عن القرآن أو الحديث أو الفقه أو السيرة، واستشر عالماً مؤهلاً عند الحاجة إلى فتوى."
+          : "Wa alaikum assalam wa rahmatullahi wa barakatuh. Ask a general question about Qur'an study, Hadith, fiqh, or seerah; consult a qualified scholar for a ruling.";
+      }
+      if (/quran|qur'an|قرآن/.test(normalizedQuestion)) {
+        return currentLanguage === "ar"
+          ? "القرآن الكريم كتاب الله المنزل، ويفهم بالقراءة في سياقه والاستعانة بتفسير موثوق وشرح أهل العلم."
+          : "The Qur'an is the revealed Book of Allah. Study verses in context and consult a reliable tafsir and qualified scholars.";
+      }
+      if (/hadith|حديث/.test(normalizedQuestion)) {
+        return currentLanguage === "ar"
+          ? "لفهم الحديث، تحقق من نصه وصحته وسياقه وشرح أهل العلم له قبل استخلاص نتيجة."
+          : "For Hadith study, verify the wording, authenticity, context, and explanation by reliable scholars before drawing a conclusion.";
+      }
+      if (/tawhid|tauhid|توحيد/.test(normalizedQuestion)) {
+        return currentLanguage === "ar"
+          ? "التوحيد هو إفراد الله بالعبادة وإلهيةً وربوبيةً، وإثبات أسماءه وصفاته كما وردت في الوحي."
+          : "Tawhid affirms Allah's oneness in lordship and worship, together with His names and attributes as established in revelation.";
+      }
+      if (/pray|prayer|salah|صلاة/.test(normalizedQuestion)) {
+        return currentLanguage === "ar"
+          ? "الصلاة عبادة مقررة، ويُتعلم حكمها بالتدرج من مصدر موثوق أو معلم مؤهل؛ للأحوال الخاصة تفاصيل شرعية."
+          : "Prayer is a prescribed act of worship. Learn its rulings step by step from a trusted resource or qualified teacher.";
+      }
+      if (/fast|fasting|ramadan|صوم|رمضان/.test(normalizedQuestion)) {
+        return currentLanguage === "ar"
+          ? "الصوم عبادة لها أحكام تتعلق بالنية والإمساك والإفطار والأعذار. راجع مرجعاً موثوقاً لحالتك الخاصة."
+          : "Fasting has rules concerning intention, abstention, exemptions, and missed fasts. Consult a trusted source for personal circumstances.";
+      }
+      if (/zakat|زكاة/.test(normalizedQuestion)) {
+        return currentLanguage === "ar"
+          ? "تجب الزكاة بشروط من الملك والنصاب والحول في أموال معينة. احسبها بمصدر موثوق أو استشر عالماً للحسابات المعقدة."
+          : "Zakat depends on ownership, nisab, and eligibility rules for qualifying wealth. Consult a trusted calculator or scholar for complex finances.";
+      }
+      if (/hajj|umrah|حج|عمرة/.test(normalizedQuestion)) {
+        return currentLanguage === "ar"
+          ? "الحج والعمرة مناسك محددة بالنية والطقس والترتيب. تعلّمها من دليل موثوق واستعن بمرشد مؤهل."
+          : "Hajj and Umrah involve specific rites and sequences. Study them from reliable guides and consult a qualified guide.";
+      }
+
+      return currentLanguage === "ar"
+        ? "يمكنني تقديم إرشاد عام، لكن السؤال يحتاج إلى مزيد من التفصيل. للمعلومات الشرعية الدقيقة، راجع مرجعاً موثوقاً أو عالماً مؤهلاً."
+        : "I can provide general guidance, but a more specific question would help. For precise Islamic rulings, consult a reliable source or qualified scholar.";
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message) {
+        return;
+      }
+
+      const messages = document.getElementById("chatMessages");
+      const messageElement = document.createElement("p");
+      messageElement.className = "chat-message";
+      messageElement.textContent = message;
+      messages.appendChild(messageElement);
+
+      const unavailableMessage = document.createElement("p");
+      unavailableMessage.className = "chat-demo-note";
+      unavailableMessage.setAttribute("role", "status");
+      unavailableMessage.textContent = getLocalAssistantAnswer(message);
+      messages.appendChild(unavailableMessage);
+      messages.scrollTop = messages.scrollHeight;
+      chatInput.value = "";
+      chatInput.focus();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !chatPanel.hidden) {
+        minimizeChat();
+      }
+    });
+
+
+    languageBtn.addEventListener("click", function () {
+      const isOpen = !languagePicker.classList.contains("is-open");
+      languagePicker.classList.toggle("is-open", isOpen);
+      languagePicker.classList.toggle("is-closed", !isOpen);
+      languageBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    languageOptions.forEach(function (option) {
+      option.addEventListener("click", function () {
+        languagePicker.classList.remove("is-closed");
+        languagePicker.classList.add("is-open");
+        changeLanguage(option.getAttribute("data-language"));
+        languageBtn.setAttribute("aria-expanded", "true");
+      });
+    });
+
+    languagePicker.addEventListener("pointerleave", function () {
+      if (!languagePicker.contains(document.activeElement)) {
+        languagePicker.classList.remove("is-closed", "is-open");
+        languageBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    languagePicker.addEventListener("pointerenter", function () {
+      languagePicker.classList.remove("is-closed");
+      languagePicker.classList.add("is-open");
+      languageBtn.setAttribute("aria-expanded", "true");
+    });
+
+    languagePicker.addEventListener("focusin", function (event) {
+      if (event.target === languageBtn) {
+        return;
+      }
+      languagePicker.classList.remove("is-closed");
+      languagePicker.classList.add("is-open");
+      languageBtn.setAttribute("aria-expanded", "true");
+    });
+
+    languagePicker.addEventListener("focusout", function (event) {
+      if (!languagePicker.contains(event.relatedTarget)) {
+        languagePicker.classList.remove("is-closed", "is-open");
+        languageBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!languagePicker.contains(event.target)) {
+        languagePicker.classList.remove("is-open");
+        languagePicker.classList.add("is-closed");
+        languageBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && languagePicker.classList.contains("is-open")) {
+        languagePicker.classList.remove("is-open");
+        languagePicker.classList.add("is-closed");
+        languageBtn.setAttribute("aria-expanded", "false");
+        languageBtn.focus();
+      }
+    });
+
+
+    /* Restore the user's language preference, or start in English. */
+
+    let savedLanguage = "en";
+    try {
+      const storedLanguage = localStorage.getItem("islamicWorldLanguage");
+      savedLanguage = Object.prototype.hasOwnProperty.call(languageNames, storedLanguage)
+        ? storedLanguage
+        : "en";
+    } catch (error) {
+      console.warn("Could not restore the saved language.", error);
+    }
+    changeLanguage(savedLanguage);
+
+
+  </script>
+
+
+  <script src="register-sw.js"></script>
+  <script src="auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "Bayaner",
+  "short_name": "Bayaner",
+  "description": "Islamic education, Quran reader, research and news.",
+  "start_url": "./quran.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161623",
+  "theme_color": "#161623",
+  "icons": [
+    { "src": "islamic-world-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

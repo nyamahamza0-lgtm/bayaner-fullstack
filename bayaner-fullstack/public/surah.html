@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="sw" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quran Surah | Bayaner</title>
+  <meta name="theme-color" content="#161623">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  <link rel="stylesheet" href="Style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="bayaner.png" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+  <style>
+    * {
+      box-sizing:border-box
+    }
+
+    html {
+      scroll-behavior:smooth
+    }
+
+    body {
+      --quran-font:"KFGQPC Uthmanic Script HAFS","Noto Naskh Arabic","Traditional Arabic",serif;
+      margin:0;
+      padding:0;
+      background:var(--surface,#f7f8f5);
+      font-family:"Segoe UI","Noto Sans",Arial,sans-serif;
+      color:var(--ink,#1a1a1a);
+      min-height:100vh
+    }
+
+
+    body.quran-script-misri {
+      --quran-font:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;
+    }
+
+    body.quran-script-naskh {
+      --quran-font:"Noto Naskh Arabic",serif;
+    }
+
+    a {
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .quran-hero.content {
+      min-height:360px;
+      padding:124px 24px 56px;
+      background:radial-gradient(ellipse at 50% 0,rgba(38,115,84,.42),transparent 58%),linear-gradient(125deg,#102c24 0%,#161623 58%,#102c24 100%)
+    }
+
+    .quran-hero .hero-inner {
+      max-width:760px;
+    }
+
+    .quran-hero .hero-eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:12px;
+      color:#f0d58e;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+
+    .quran-hero h2 {
+      margin:0;
+      color:#fff;
+      font-size:clamp(34px,5vw,54px);
+      letter-spacing:-.04em
+    }
+
+    .quran-hero p {
+      margin:12px auto 0;
+      color:rgba(255,255,255,.82);
+      font-size:clamp(14px,2vw,17px);
+      line-height:1.75
+    }
+
+    .section-title {
+      text-align:center;
+      margin:46px 0 16px;
+    }
+
+    .section-title .eye {
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:#087f23;
+      display:block;
+      margin-bottom:6px;
+    }
+
+    .section-title h2 {
+      margin:0;
+      font-size:26px;
+      color:#143326;
+    }
+
+
+    .section-title p {
+      color:#5b5b5b;
+      font-size:14px;
+      margin-top:6px;
+    }
+
+    .surah-card {
+      border:1px solid var(--line,#e5eae5);
+      border-radius:22px;
+      background:#fff;
+      box-shadow:var(--shadow-soft,0 12px 28px rgba(18,49,39,.08));
+      padding:26px;
+      max-width:980px;
+      margin:0 auto 40px;
+    }
+
+
+    .surah-header {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:20px;
+    }
+
+    .surah-title {
+      display:flex;
+      flex-direction:column;
+    }
+
+
+    .surah-title h1 {
+      margin:0;
+      font-size:28px;
+      color:#143326;
+    }
+
+
+    .surah-arabic {
+      direction:rtl;
+      font-family:var(--quran-font);
+      font-size:34px;
+      color:#087f23;
+      font-weight:700;
+      line-height:1.6;
+      margin-top:8px;
+    }
+
+    .surah-meta {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap
+    }
+    .meta-item{
+      font-size:13px;
+      color:#666;
+      background:#f4faf5;
+      padding:6px 12px;
+      border-radius:10px;
+      border:1px solid #cfe0d9
+    }
+    .reader-controls{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin:18px 0
+    }
+    .reading-modes{
+      display:flex;
+      gap:8px;
+      margin:0
+    }
+    .reader-btn,.ayah-tool{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      border:1px solid #cfe0d9;
+      border-radius:8px;
+      background:#fff;
+      color:#143326;
+      cursor:pointer
+    }
+    .reader-btn{
+      min-height:40px;
+      padding:0 14px;
+      font-weight:700
+    }
+    .reader-btn[aria-pressed="true"] {
+      border-color:#087f23;
+      background:#087f23;
+      color:#fff;
+    }
+
+    .script-selector {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#143326;
+      font-size:13px;
+      font-weight:700
+    }
+    .script-selector select{
+      min-height:40px;
+      min-width:220px;
+      padding:0 12px;
+      border:1px solid #cfe0d9;
+      border-radius:8px;
+      background:#fff;
+      color:#143326;
+      font:inherit
+    }
+    .audio-player{
+      display:grid;
+      grid-template-columns:minmax(180px,1fr) minmax(240px,2fr);
+      align-items:center;
+      gap:12px;
+      margin:18px 0;
+      padding:16px;
+      border:1px solid #cfe0d9;
+      border-radius:12px;
+      background:#f6faf7
+    }
+    .audio-player label{
+      font-weight:700;
+      color:#143326
+    }
+    .audio-player select,.audio-player audio,.audio-player iframe,.audio-player #youtubePlayerContainer{
+      width:100%;
+      min-width:0
+    }
+    .audio-player audio{
+      grid-column:1/-1
+    }
+
+    .audio-player iframe {
+      grid-column:1/-1;
+      height:252px;
+      border:0;
+      border-radius:12px;
+      background:#fff;
+    }
+
+    .audio-player #youtubePlayerContainer {
+      grid-column:1/-1;
+      height:252px;
+      border-radius:12px;
+      background:#fff;
+    }
+
+    .audio-player #youtubePlayer {
+      width:100%;
+      height:100%;
+    }
+
+    .audio-player select {
+      min-height:40px;
+      padding:0 10px;
+      border:1px solid #cfe0d9;
+      border-radius:8px;
+      background:#fff
+    }
+    .audio-credit,.audio-status,.reader-status {
+      grid-column:1/-1;
+      margin:0;
+      color:#66756c;
+      font-size:12px;
+    }
+
+    .quran-text-box {
+      margin-top:18px;
+      padding:22px;
+      border:1px solid var(--line,#e5eae5);
+      border-radius:16px;
+      background:#fff;
+    }
+
+    .quran-text-box h3 {
+      margin:0 0 8px;
+      font-size:18px;
+      color:#143326;
+    }
+
+    .quran-text-box small {
+      color:#718078;
+    }
+
+    .bismillah {
+      margin:24px 0 18px;
+      direction:rtl;
+      color:#173b2c;
+      font-family:var(--quran-font);
+      font-size:clamp(30px,4vw,40px);
+      line-height:1.8;
+      text-align:center;
+    }
+
+    .ayah-list {
+      margin:18px 0 0;
+      padding:0 32px 0 0;
+      direction:rtl;
+      list-style:none;
+    }
+
+    .ayah-list li {
+      padding:10px 8px;
+      border-bottom:1px solid #edf1ed;
+      color:#173b2c;
+      font-family:var(--quran-font);
+      font-size:clamp(23px,3vw,30px);
+      line-height:2;
+      text-align:right;
+    }
+
+    .ayah-text {
+      unicode-bidi:plaintext;
+    }
+
+    .ayah-number {
+      display:inline-grid;
+      min-width:28px;
+      height:28px;
+      margin:0 6px;
+      place-items:center;
+      border:1px solid #cbaa63;
+      border-radius:50%;
+      color:#946f25;
+      font-family:Arial,Helvetica,sans-serif;
+      font-size:12px;
+      vertical-align:middle;
+    }
+
+    .ayah-tools {
+      display:flex;
+      gap:4px;
+      margin-top:4px;
+      direction:rtl;
+    }
+
+    .ayah-tool {
+      width:28px;
+      height:28px;
+      color:#315d48;
+      font-size:14px;
+      line-height:1;
+    }
+
+    .ayah-tool:hover,.ayah-tool[aria-pressed="true"] {
+      border-color:#087f23;
+      background:#eaf4ed;
+      color:#087f23;
+    }
+
+
+    .translation-panel {
+      margin:8px 0 4px;
+      padding:12px;
+      border-right:3px solid #cbaa63;
+      border-radius:6px;
+      background:#f6faf7;
+      color:#37483d;
+      font-family:Arial,Helvetica,sans-serif;
+      font-size:14px;
+      line-height:1.65;
+      text-align:left;
+      direction:ltr
+    }
+
+    .translation-panel p {
+      margin:0 0 8px;
+    }
+
+    .translation-panel p:last-child {
+      margin-bottom:0;
+    }
+
+    .translation-panel strong {
+      display:block;
+      color:#143326;
+      font-size:12px;
+    }
+
+    .translation-source {
+      display:block;
+      margin-top:8px;
+      color:#718078;
+      font-size:11px;
+    }
+
+    /* Mushaf page: warm paper, gold frame and continuous Arabic lines */
+    .quran-text-box.mushaf-mode {
+      position:relative;
+      width:min(100%,820px);
+      max-width:820px;
+      margin:22px auto;
+      padding:18px clamp(16px,4vw,42px) 34px;
+      border:6px double #b98b4b;
+      border-radius:3px;
+      background:#fffaf0;
+      box-shadow:0 12px 32px rgba(83,62,20,.13);
+      color:#20190f;
+    }
+    .mushaf-topbar {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding:0 2px 12px;
+      border-bottom:1px solid #d8bd8e;
+      color:#9b7950;
+      font-size:12px;
+      font-weight:700;
+    }
+    .mushaf-surah-heading {
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:54px;
+      margin:18px 0 16px;
+      padding:8px 20px;
+      border:1px solid #b98b4b;
+      border-radius:24px 8px 24px 8px;
+      background:linear-gradient(90deg,#f4e5c9,#fffaf0 22%,#fffaf0 78%,#f4e5c9);
+      color:#342417;
+      font-family:var(--quran-font);
+      font-size:clamp(23px,3.5vw,30px);
+      font-weight:700;
+      text-align:center;
+      direction:rtl;
+    }
+    .mushaf-surah-heading::before,
+    .mushaf-surah-heading::after {
+      content:"۞";
+      position:absolute;
+      color:#b98b4b;
+      font-size:23px;
+    }
+    .mushaf-surah-heading::before { left:10px; }
+    .mushaf-surah-heading::after { right:10px; }
+    .mushaf-mode #quranTextTitle,
+    .mushaf-mode #quranScriptHelp { display:none; }
+    .mushaf-mode .bismillah {
+      margin:12px 0 20px;
+      color:#21180f;
+      font-size:clamp(30px,4.4vw,40px);
+      line-height:1.9;
+    }
+    .mushaf-mode .ayah-list {
+      margin:0;
+      padding:0;
+      direction:rtl;
+      text-align:justify;
+      text-align-last:right;
+      line-height:2.55;
+    }
+    .mushaf-mode .ayah-list li {
+      display:inline;
+      padding:0;
+      border:0;
+      color:#17130f;
+      font-size:clamp(27px,4.1vw,37px);
+      line-height:2.55;
+      text-align:justify;
+    }
+    .mushaf-mode .ayah-tools { display:none; }
+    .mushaf-mode .ayah-number {
+      display:inline-grid;
+      min-width:27px;
+      height:27px;
+      margin:0 5px;
+      border:1px solid #b98b4b;
+      border-radius:50%;
+      color:#8e6a37;
+      background:#fff8e8;
+      font-size:12px;
+    }
+    .mushaf-mode .translation-panel { display:none !important; }
+    @media (max-width:600px) {
+      .quran-text-box.mushaf-mode {
+        width:calc(100% - 12px);
+        padding:14px 13px 24px;
+        border-width:4px;
+      }
+      .mushaf-mode .ayah-list,
+      .mushaf-mode .ayah-list li { line-height:2.35; }
+      .mushaf-surah-heading { min-height:48px; margin:14px 0; }
+    }
+    .reader-status{
+      margin:12px 0 0
+    }
+
+    .quran-text-error {
+      color:#a12929
+    }
+
+    .back-btn {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:none;
+      border-radius:12px;
+      padding:10px 20px;
+      font-size:14px;
+      font-weight:700;
+      background:#087f23;
+      color:#fff;
+      cursor:pointer;
+      margin-top:20px;
+    }
+
+    .back-btn:hover {
+      background:#05691c;
+    }
+
+    .end {
+      width:100%;
+      margin-left:0;
+      border-top:1px solid rgba(255,255,255,.08);
+      background:#161623;
+      color:#fff;
+      padding:40px 0 26px;
+      text-align:center
+    }
+
+    .end .container{
+      width:100%;
+      max-width:none;
+      margin:0;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:26px;
+      text-align:left
+    }
+    .end a.end-logo{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin:0 0 12px;
+      color:#fff
+    }
+    .end-logo img{
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      object-fit:cover
+    }
+
+    .end-logo h4 {
+      margin:0
+    }
+
+    .end .copy{
+      width:100%;
+      max-width:1200px;
+      margin:28px auto 0;
+      padding:16px 20px 0;
+      border-top:1px solid rgba(255,255,255,.12);
+      color:rgba(255,255,255,.55);
+      font-size:12px
+    }
+
+    .end h4 {
+      margin:0 0 12px;
+      font-size:16px;
+      color:#f0d58e;
+    }
+
+    .end p {
+      font-size:13.5px;
+      color:rgba(255,255,255,.7);
+      line-height:1.6;
+      margin:0 0 14px
+    }
+    .end a{
+      color:rgba(255,255,255,.75);
+      font-size:13.5px;
+      display:block;
+      margin:4px 0
+    }
+
+    .end a:hover{
+      text-decoration:underline
+    }
+
+    @media (max-width:600px) {
+      .quran-hero.content {
+        min-height:330px;
+        padding:112px 18px 48px;
+      }
+        .surah-card {
+          padding:16px;
+        }
+        .reader-controls {
+          align-items:stretch;
+        }
+        .script-selector {
+          align-items:stretch;
+          flex-direction:column;
+        }
+        .script-selector select {
+          width:100%;
+          min-width:0;
+        }
+        .audio-player {
+          grid-template-columns:1fr;
+        }
+        .audio-player audio,.audio-player iframe,.audio-player #youtubePlayerContainer {
+          grid-column:auto;
+        }
+        .audio-player iframe,.audio-player #youtubePlayerContainer{
+          height:220px
+        }
+        .audio-credit,.audio-status{
+          grid-column:auto
+        }
+        .quran-text-box.mushaf-mode{
+          padding:22px 16px
+        }
+        .mushaf-mode .ayah-tools{
+          display:flex;
+          margin:6px 0
+        }
+      }
+
+
+
+  </style>
+</head>
+<body>
+<header class="nav" id="mainNav">
+  <div id="logo"><a href="index.html#home"><img src="bayaner.jpg" alt="">Bayaner</a></div>
+  <div class="left-nav">
+    <div id="search-box"><input id="searchInput" type="search" aria-label="Search Bayaner" placeholder="Search..."><span class="search-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span></div>
+    <a href="index.html#home">Home</a>
+    <a href="index.html#education">Education</a>
+    <a href="index.html#research">Research</a>
+    <a href="index.html#news">News</a>
+    <a href="quran.html">Quran</a>
+  </div>
+  <div class="right-nav">
+    <div id="lang"><button type="button" id="languageBtn" aria-label="Toggle language"><i class="fa-solid fa-globe" aria-hidden="true"></i><span id="languageText">English</span></button></div>
+  </div>
+  <button class="menu-btn" type="button" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+<nav class="nav-menu" id="mobileMenu">
+  <a href="index.html#home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <a href="index.html#education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a>
+  <a href="index.html#research"><i class="fa-solid fa-microscope"></i><span>Research</span></a>
+  <a href="index.html#news"><i class="fa-solid fa-newspaper"></i><span>News</span></a>
+  <a href="quran.html"><i class="fa-solid fa-quran"></i><span>Quran</span></a>
+</nav>
+<section class="content quran-hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><i class="fa-solid fa-quran" aria-hidden="true"></i> Quran Recitation</div>
+    <h2>Quran Surah</h2>
+    <p>Tafadhali chagua sura kutoka kwenye orodha ya sura 114 za Quran.</p>
+  </div>
+</section>
+<div class="section-title" id="pageTitle"><span class="eye">Surah Details</span><h2 id="surahName">Surah Name</h2><p id="surahDesc">Tafsiri ya sura hili</p></div>
+<div class="surah-card" id="surahContent">
+  <div id="surahLoading">Inapakia data ya sura...</div>
+  <div id="surahDisplay" style="display:none;">
+    <div class="surah-header">
+      <div class="surah-title">
+        <h1 id="displayArabic">السورة</h1>
+        <div class="surah-arabic" id="displayArabicBig"></div>
+      </div>
+      <div class="surah-meta">
+        <div class="meta-item"><strong>Revelation:</strong> <span id="displayRevelation"></span></div>
+        <div class="meta-item"><strong>Verses:</strong> <span id="displayVerses"></span></div>
+        <div class="meta-item"><strong>Surah #:</strong> <span id="displayId"></span></div>
+      </div>
+    </div>
+    <div class="reader-controls">
+      <div class="reading-modes" role="group" aria-label="Hali ya usomaji">
+        <button type="button" class="reader-btn" id="mushafModeBtn" aria-pressed="true"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Mushaf</button>
+        <button type="button" class="reader-btn" id="normalModeBtn" aria-pressed="false"><i class="fa-solid fa-align-right" aria-hidden="true"></i> Maandishi</button>
+      </div>
+      <label class="script-selector" for="quranScriptStyle">
+        <span>Mwandiko wa Qur'an</span>
+        <select id="quranScriptStyle" aria-describedby="quranScriptHelp">
+          <option value="saudi">Saudi / Madina (Uthmani)</option>
+          <option value="misri">Misri / Egypt (Amiri)</option>
+          <option value="naskh">Naskh (النسخ)</option>
+        </select>
+      </label>
+    </div>
+    <section class="audio-player" aria-label="Usomaji wa Quran kwa sauti">
+      <label for="reciterSelect"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> Msomaji</label>
+      <select id="reciterSelect">
+        <option value="alafasy">Mishary Rashid Al-Afasy</option>
+        <option value="salahBukhatir">Salah Bukhatir</option>
+        <option value="maher">Maher Al-Muaiqly</option>
+        <option value="saad">Saad Al-Ghamdi</option>
+        <option value="sudais">Abdul Rahman Al-Sudais</option>
+        <option value="yasser">Yasser Al-Dosari</option>
+        <option value="hudhaify">Ali Abdur-Rahman Al-Hudhaify</option>
+        <option value="minshawi">Muhammad Siddiq Al-Minshawi</option>
+        <option value="husary">Mahmoud Khalil Al-Husary</option>
+        <option value="abdulbasit">Abdul Basit Abdul Samad</option>
+        <option value="basfar">Abdullah Basfar</option>
+        <option value="tall">Sheikh Mohammed Suleiman (Tall) — Tafsiri ya Kiswahili (Sura 1–114)</option>
+        <option value="othmani">Sheikh Othmani Maalim — Tafsiri ya Kiswahili (Sura 1–50)</option>
+      </select>
+      <audio id="surahAudio" controls preload="none" aria-label="Usomaji wa surah"></audio>
+      <div id="youtubePlayerContainer" title="Tafsiri ya Quran ya Sheikh Mohammed Suleiman Tall" hidden><div id="youtubePlayer"></div></div>
+      <iframe id="audiomackPlayer" title="Tafsiri ya Quran ya Sheikh Othmani Maalim" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" hidden></iframe>
+      <p class="audio-credit">Sauti: YouTube, MP3Quran, AlQuran.cloud na Audiomack. Intaneti inahitajika kusikiliza.</p>
+      <p class="audio-status" id="audioStatus" aria-live="polite"></p>
+    </section>
+    <section class="quran-text-box mushaf-mode" aria-labelledby="quranTextTitle">
+      <div class="mushaf-topbar"><span>BAYANER • AL-QUR'AN</span><span id="mushafSurahNumber">SURAH 1</span></div>
+      <h3 id="quranTextTitle">Aya za Quran</h3>
+      <small id="quranScriptHelp">Fonti tofauti za kusomea Qur'an.</small>
+      <div class="mushaf-surah-heading" id="mushafSurahName" lang="ar">سُورَةُ الْقُرْآنِ</div>
+      <p class="bismillah" id="bismillah" lang="ar" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <ol class="ayah-list" id="ayahList" lang="ar"></ol>
+      <p class="quran-text-error" id="quranTextError" hidden>Maandishi ya Quran hayakuweza kupakiwa.</p>
+    </section>
+    <p class="reader-status" id="readerStatus" aria-live="polite"></p>
+    <button class="back-btn" onclick="window.location.href='quran.html'"><i class="fa-solid fa-arrow-left"></i> Rudi kwa Orodha ya Sura</button>
+  </div>
+</div>
+<!-- ================= FOOTER ================= -->
+  <div class="end">
+    <div class="container">
+      <div id="end1">
+        <a class="end-logo" href="index.html#home">
+          <img src="bayaner.jpg" alt="Bayaner logo" width="44" height="44">
+          <h4>Bayaner</h4>
+        </a>
+        <p>A comprehensive hub for Islamic education, research, and news.</p>
+      </div>
+
+      <div id="end2">
+        <h4>Quick Links</h4>
+        <a href="tutorials.html">Tutorials</a>
+        <a href="library.html">Library</a>
+        <a href="quran.html">Quran Recitation</a>
+        <a href="index.html">Home</a>
+      </div>
+
+      <div id="end3">
+        <h4>Resources</h4>
+        <a href="quran.html">Quran Recitation</a>
+        <a href="#">Islamic Calendar</a>
+        <a href="#">Short Clips</a>
+        <a href="library.html">Research Library</a>
+      </div>
+
+      <div id="end4">
+        <h4>Stay Connected</h4>
+        <div class="social" style="margin-top:14px"><i class="fa-brands fa-x-twitter"></i><i class="fa-brands fa-instagram"></i><i class="fa-brands fa-youtube"></i></div>
+      </div>
+
+    </div>
+    <div class="copy">© 2026 Bayaner. All rights reserved.</div>
+  </div>
+
+  <script src="quran-data.js"></script>
+  <script src="quran-text.js"></script>
+  <script src="register-sw.js"></script>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedSurahId = Number.parseInt(urlParams.get('id'), 10);
+    const surahId = Number.isInteger(requestedSurahId) && requestedSurahId >= 1 && requestedSurahId <= 114
+      ? requestedSurahId
+      : 1;
+    const surahData = typeof quranData !== 'undefined' && Array.isArray(quranData) ? quranData : [];
+    const quranTextData = typeof quranText !== 'undefined' ? quranText : window.quranText;
+    const surah = surahData.find(function (item) { return Number(item.id) === surahId; });
+    const bismillahText = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+
+    function formatArabicNumber(value) {
+      const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+      return String(value).replace(/[0-9]/g, function (digit) {
+        return arabicDigits[Number(digit)];
+      });
+    }
+
+    const loading = document.getElementById('surahLoading');
+    const display = document.getElementById('surahDisplay');
+    if (surah) {
+      loading.style.display = 'none';
+      display.style.display = 'block';
+      document.getElementById('displayArabic').textContent = surah.english;
+      document.getElementById('displayArabicBig').textContent = surah.arabic;
+      document.getElementById('displayRevelation').textContent = surah.revelation;
+      document.getElementById('displayVerses').textContent = surah.verses;
+      document.getElementById('displayId').textContent = surah.id;
+      document.getElementById('mushafSurahNumber').textContent = 'SURAH ' + surah.id;
+      document.getElementById('mushafSurahName').textContent = 'سُورَةُ ' + surah.arabic;
+      document.getElementById('surahName').textContent = surah.english + ' (' + surah.arabic + ')';
+      document.getElementById('surahDesc').textContent = surah.summary || ('Sura #' + surah.id + ' • ' + surah.revelation + ' • ' + surah.verses + ' aya');
+      document.title = surah.english + ' | Bayaner';
+      const textSurah = quranTextData && Array.isArray(quranTextData.surahs)
+        ? quranTextData.surahs.find(function (item) { return Number(item.id) === surahId; })
+        : null;
+      if (textSurah && textSurah.ayahs.length === surah.verses) {
+        const ayahList = document.getElementById('ayahList');
+        const showBismillah = surahId !== 1 && surahId !== 9;
+        document.getElementById('bismillah').hidden = !showBismillah;
+        textSurah.ayahs.forEach(function (ayah, index) {
+          const item = document.createElement('li');
+          item.className = 'ayah-item';
+          item.id = 'ayah-' + (index + 1);
+          const text = document.createElement('span');
+          text.className = 'ayah-text';
+          text.textContent = showBismillah && index === 0 && ayah.startsWith(bismillahText)
+            ? ayah.slice(bismillahText.length).trim()
+            : ayah;
+          const number = document.createElement('span');
+          number.className = 'ayah-number';
+          number.textContent = formatArabicNumber(index + 1);
+          number.setAttribute('aria-label', 'رقم الآية ' + formatArabicNumber(index + 1));
+
+          const tools = document.createElement('span');
+          tools.className = 'ayah-tools';
+
+          const translateButton = document.createElement('button');
+          translateButton.type = 'button';
+          translateButton.className = 'ayah-tool translate-btn';
+          translateButton.title = 'Tafsiri ya Kiingereza na Kiswahili';
+          translateButton.setAttribute('aria-label', 'Onyesha tafsiri ya aya ' + (index + 1));
+          translateButton.setAttribute('aria-expanded', 'false');
+          translateButton.innerHTML = '<i class="fa-solid fa-language" aria-hidden="true"></i>';
+
+          const bookmarkButton = document.createElement('button');
+          bookmarkButton.type = 'button';
+          bookmarkButton.className = 'ayah-tool bookmark-btn';
+          bookmarkButton.title = 'Weka alamisho';
+          bookmarkButton.setAttribute('aria-label', 'Weka alamisho kwenye aya ' + (index + 1));
+          bookmarkButton.setAttribute('aria-pressed', 'false');
+          bookmarkButton.innerHTML = '<i class="fa-regular fa-bookmark" aria-hidden="true"></i>';
+
+          const shareButton = document.createElement('button');
+          shareButton.type = 'button';
+          shareButton.className = 'ayah-tool share-btn';
+          shareButton.title = 'Shiriki aya';
+          shareButton.setAttribute('aria-label', 'Shiriki aya ' + (index + 1));
+          shareButton.innerHTML = '<i class="fa-solid fa-share-nodes" aria-hidden="true"></i>';
+
+          const translationPanel = document.createElement('div');
+          translationPanel.className = 'translation-panel';
+          translationPanel.id = 'translation-' + (index + 1);
+          translationPanel.hidden = true;
+          translationPanel.setAttribute('aria-live', 'polite');
+          translateButton.setAttribute('aria-controls', translationPanel.id);
+
+          tools.append(translateButton, bookmarkButton, shareButton);
+          item.append(text, number, tools, translationPanel);
+          item.value = index + 1;
+          ayahList.appendChild(item);
+        });
+      } else {
+        document.getElementById('quranTextError').hidden = false;
+        console.error('Quran text is missing or has an unexpected verse count for surah ' + surahId);
+      }
+    } else {
+      loading.style.display = 'block';
+      loading.textContent = surahData.length
+        ? 'Sura haijapatikana. Tafadhali rudi kwenye orodha na uchague sura kati ya 1 na 114.'
+        : 'Data ya Quran haijapakiwa. Hakikisha faili quran-data.js limeunganishwa na limehifadhiwa pamoja na ukurasa huu.';
+    }
+
+    const ayahItems = Array.from(document.querySelectorAll('.ayah-item'));
+    const readerStatus = document.getElementById('readerStatus');
+    const surahAudio = document.getElementById('surahAudio');
+    const reciterSelect = document.getElementById('reciterSelect');
+    const audioStatus = document.getElementById('audioStatus');
+    const youtubePlayerContainer = document.getElementById('youtubePlayerContainer');
+    const audiomackPlayer = document.getElementById('audiomackPlayer');
+    const tallTafsirPlaylistId = 'PLuO1ujshKtJ4rdQgZI23vm9n61_gON_jl';
+    let youtubePlayer = null;
+    let youtubePlayerReady = false;
+    let youtubeApiLoading = false;
+    let youtubePlaylistIndex = 0;
+    const reciters = {
+      alafasy: { baseUrl: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/', padded: true },
+      salahBukhatir: { baseUrl: 'https://cdn.mp3quran.net/audio/salah-bukhatir/r1/', padded: true },
+      maher: { baseUrl: 'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/', padded: true },
+      saad: { baseUrl: 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/', padded: true },
+      sudais: { baseUrl: 'https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/', padded: true },
+      yasser: { baseUrl: 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/', padded: true },
+      hudhaify: { baseUrl: 'https://cdn.islamic.network/quran/audio-surah/128/ar.aliabdurrahmanalhuthaify/', padded: false },
+      minshawi: { baseUrl: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/', padded: true },
+      husary: { baseUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/', padded: true },
+      abdulbasit: { baseUrl: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/', padded: true },
+      basfar: { baseUrl: 'https://cdn.islamic.network/quran/audio-surah/128/ar.abdullahbasfar/', padded: false }
+    };
+    const othmaniTrackSlugs = {
+      1: 'al-fatihah-1',
+      2: 'al-baqarah-1',
+      3: 'al-imran-1',
+      4: 'an-nisa-1',
+      5: 'al-maidah-2',
+      6: 'al-anam-1',
+      7: 'al-araf-1',
+      8: 'al-anfal-2',
+      9: 'at-taubah-2',
+      10: 'yunus-1',
+      11: 'hood',
+      12: 'yusuf-1',
+      13: 'ar-rad-2',
+      14: 'ibrahim-1',
+      15: 'al-hijr-1',
+      16: 'an-nahl-1',
+      17: 'al-isra-1',
+      18: 'al-kahf-1',
+      19: 'maryam-1',
+      20: 'ta-ha-1',
+      21: 'al-anbiya-1',
+      22: 'al-hajj-1',
+      23: 'al-muminun-1',
+      24: 'an-nur-1',
+      25: 'al-furqan-1',
+      26: 'ash-shuara-1',
+      27: 'an-naml-1',
+      28: 'al-qasas-1',
+      29: 'al-ankabut-1',
+      30: 'ar-room',
+      31: 'luqman-1',
+      32: 'as-sajdah-1',
+      33: 'al-ahzab-1',
+      34: 'saba-1',
+      35: 'fatir',
+      36: 'ya-sin-1',
+      37: 'as-saffat-1',
+      38: 'sad-1',
+      39: 'az-zumar-1',
+      40: 'ghafir',
+      41: 'fussilat-1',
+      42: 'ash-shura-1',
+      43: 'az-zukhruf-1',
+      44: 'ad-dukhan-1',
+      45: 'al-jathiya',
+      46: 'al-ahqaf-1',
+      47: 'muhammad-1',
+      48: 'al-fath-1',
+      49: 'al-hujurat-1',
+      50: 'qaf-1'
+    };
+    const othmaniOption = reciterSelect.querySelector('option[value="othmani"]');
+    if (othmaniOption) othmaniOption.disabled = !othmaniTrackSlugs[surahId];
+
+    function initializeTallTafsirPlayer() {
+      if (reciterSelect.value !== 'tall' || youtubePlayer) return;
+      youtubePlayer = new window.YT.Player('youtubePlayer', {
+        width: '100%',
+        height: '252',
+        playerVars: { playsinline: 1, origin: window.location.origin },
+        events: {
+          onReady: function (event) {
+            youtubePlayerReady = true;
+            event.target.getIframe().title = 'Tafsiri ya Quran ya Sheikh Mohammed Suleiman Tall';
+            if (reciterSelect.value === 'tall') {
+              event.target.loadPlaylist({
+                listType: 'playlist',
+                list: tallTafsirPlaylistId,
+                index: youtubePlaylistIndex
+              });
+            }
+          },
+          onError: function () {
+            if (reciterSelect.value === 'tall') {
+              audioStatus.textContent = 'Tafsiri ya Sheikh Mohammed Suleiman Tall haikuweza kupakiwa. Hakikisha una muunganisho wa intaneti.';
+            }
+          }
+        }
+      });
+    }
+
+    function loadTallTafsir() {
+      if (window.location.protocol === 'file:') {
+        audioStatus.textContent = 'Tafsiri ya sauti inahitaji ukurasa ufunguliwe kupitia HTTP/HTTPS; YouTube hairuhusu player kwenye file://.';
+        return;
+      }
+
+      surahAudio.pause();
+      surahAudio.removeAttribute('src');
+      surahAudio.load();
+      surahAudio.hidden = true;
+      audiomackPlayer.hidden = true;
+      audiomackPlayer.removeAttribute('src');
+      youtubePlayerContainer.hidden = false;
+      youtubePlaylistIndex = surah.id - 1;
+      audioStatus.textContent = 'Tafsiri ya Kiswahili ya ' + surah.english + ' — Sheikh Mohammed Suleiman (Tall)';
+
+      if (window.YT && window.YT.Player) {
+        initializeTallTafsirPlayer();
+        if (youtubePlayerReady) {
+          youtubePlayer.loadPlaylist({
+            listType: 'playlist',
+            list: tallTafsirPlaylistId,
+            index: youtubePlaylistIndex
+          });
+        }
+        return;
+      }
+
+      if (youtubeApiLoading) return;
+      youtubeApiLoading = true;
+      window.onYouTubeIframeAPIReady = function () {
+        youtubeApiLoading = false;
+        initializeTallTafsirPlayer();
+      };
+      const youtubeApiScript = document.createElement('script');
+      youtubeApiScript.src = 'https://www.youtube.com/iframe_api';
+      youtubeApiScript.onerror = function () {
+        youtubeApiLoading = false;
+        if (reciterSelect.value === 'tall') {
+          audioStatus.textContent = 'YouTube haikuweza kupakiwa. Hakikisha una muunganisho wa intaneti.';
+        }
+      };
+      document.head.appendChild(youtubeApiScript);
+    }
+
+    function setReciter() {
+      audioStatus.textContent = '';
+      if (reciterSelect.value !== 'tall') {
+        if (youtubePlayerReady) youtubePlayer.stopVideo();
+        youtubePlayerContainer.hidden = true;
+      }
+
+      if (reciterSelect.value === 'tall') {
+        loadTallTafsir();
+        return;
+      }
+
+      if (reciterSelect.value === 'othmani') {
+        const trackSlug = othmaniTrackSlugs[surahId];
+        if (!trackSlug) {
+          audioStatus.textContent = 'Tafsiri ya Sheikh Othmani Maalim inapatikana kwa sura 1–50 pekee.';
+          return;
+        }
+        if (window.location.protocol === 'file:') {
+          audioStatus.textContent = 'Tafsiri ya sauti inahitaji ukurasa ufunguliwe kupitia HTTP/HTTPS; Audiomack hairuhusu player kwenye file://.';
+          return;
+        }
+        surahAudio.pause();
+        surahAudio.removeAttribute('src');
+        surahAudio.load();
+        surahAudio.hidden = true;
+        audiomackPlayer.src = 'https://audiomack.com/embed/song/sheikhothmanmaalim/' + trackSlug;
+        audiomackPlayer.title = 'Tafsiri ya Kiswahili ya ' + surah.english + ' — Sheikh Othmani Maalim';
+        audiomackPlayer.hidden = false;
+        audioStatus.textContent = 'Tafsiri ya Kiswahili ya ' + surah.english + ' — Sheikh Othmani Maalim';
+        return;
+      }
+
+      const reciter = reciters[reciterSelect.value];
+      if (!reciter || !surah) return;
+      surahAudio.pause();
+      surahAudio.hidden = false;
+      audiomackPlayer.hidden = true;
+      audiomackPlayer.removeAttribute('src');
+      const surahFile = reciter.padded ? String(surah.id).padStart(3, '0') : String(surah.id);
+      surahAudio.src = reciter.baseUrl + surahFile + '.mp3';
+      surahAudio.load();
+      audioStatus.textContent = 'Usomaji wa ' + reciterSelect.options[reciterSelect.selectedIndex].text;
+    }
+
+    reciterSelect.addEventListener('change', setReciter);
+    surahAudio.addEventListener('error', function () {
+      if (reciterSelect.value === 'othmani' || !surahAudio.getAttribute('src')) return;
+      audioStatus.textContent = 'Audio haikuweza kupakiwa. Jaribu msomaji mwingine au hakikisha una muunganisho wa intaneti.';
+    });
+    surahAudio.addEventListener('canplay', function () {
+      if (surahAudio.getAttribute('src')) audioStatus.textContent = 'Audio iko tayari kusikilizwa.';
+    });
+    setReciter();
+
+    function setReadingMode(mode) {
+      const mushafMode = mode === 'mushaf';
+      document.querySelector('.quran-text-box').classList.toggle('mushaf-mode', mushafMode);
+      document.getElementById('mushafModeBtn').setAttribute('aria-pressed', String(mushafMode));
+      document.getElementById('normalModeBtn').setAttribute('aria-pressed', String(!mushafMode));
+    }
+
+    setReadingMode('mushaf');
+    document.getElementById('mushafModeBtn').addEventListener('click', function () { setReadingMode('mushaf'); });
+    document.getElementById('normalModeBtn').addEventListener('click', function () { setReadingMode('normal'); });
+
+    const quranScriptStyle = document.getElementById('quranScriptStyle');
+    function applyQuranScriptStyle(style) {
+      const selectedStyle = style === 'misri' || style === 'naskh' ? style : 'saudi';
+      document.body.classList.toggle('quran-script-misri', selectedStyle === 'misri');
+      document.body.classList.toggle('quran-script-naskh', selectedStyle === 'naskh');
+      quranScriptStyle.value = selectedStyle;
+    }
+
+    try {
+      const savedScriptStyle = localStorage.getItem('quran-script-style');
+      if (savedScriptStyle === 'saudi' || savedScriptStyle === 'misri' || savedScriptStyle === 'naskh') {
+        quranScriptStyle.value = savedScriptStyle;
+      }
+    } catch (error) {
+      console.warn('Could not read the preferred Quran script style:', error);
+    }
+    applyQuranScriptStyle(quranScriptStyle.value);
+    quranScriptStyle.addEventListener('change', function () {
+      applyQuranScriptStyle(quranScriptStyle.value);
+      try {
+        localStorage.setItem('quran-script-style', quranScriptStyle.value);
+      } catch (error) {
+        console.warn('Could not save the preferred Quran script style:', error);
+      }
+    });
+
+    let translations;
+    let translationRequest;
+    const translationCacheKey = 'quran-translations-' + surahId;
+
+    function hasTranslationShape(value) {
+      return value &&
+        Array.isArray(value.english) &&
+        Array.isArray(value.swahili) &&
+        value.english.length === ayahItems.length &&
+        value.swahili.length === ayahItems.length;
+    }
+
+    function loadTranslations() {
+      if (translations) return Promise.resolve(translations);
+      if (translationRequest) return translationRequest;
+
+      try {
+        const cached = localStorage.getItem(translationCacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (hasTranslationShape(parsed)) {
+            translations = parsed;
+            return Promise.resolve(translations);
+          }
+          console.error('Cached Quran translations had an unexpected shape for surah ' + surahId);
+        }
+      } catch (error) {
+        console.error('Could not read cached Quran translations:', error);
+      }
+
+      translationRequest = fetch('https://api.alquran.cloud/v1/surah/' + surahId + '/editions/en.sahih,sw.barwani')
+        .then(function (response) {
+          if (!response.ok) throw new Error('Translation request failed with HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (payload) {
+          if (!payload || payload.code !== 200 || !Array.isArray(payload.data)) {
+            throw new Error('Translation response had an unexpected shape');
+          }
+          const english = payload.data.find(function (edition) {
+            return edition.edition && edition.edition.identifier === 'en.sahih';
+          });
+          const swahili = payload.data.find(function (edition) {
+            return edition.edition && edition.edition.identifier === 'sw.barwani';
+          });
+          if (!english || !swahili || !Array.isArray(english.ayahs) || !Array.isArray(swahili.ayahs) ||
+              english.ayahs.length !== ayahItems.length || swahili.ayahs.length !== ayahItems.length) {
+            throw new Error('Translation response did not contain every verse');
+          }
+          translations = {
+            english: english.ayahs.map(function (ayah) { return ayah.text; }),
+            swahili: swahili.ayahs.map(function (ayah) { return ayah.text; })
+          };
+          try {
+            localStorage.setItem(translationCacheKey, JSON.stringify(translations));
+          } catch (error) {
+            console.warn('Translations loaded but could not be saved for offline use:', error);
+          }
+          return translations;
+        })
+        .catch(function (error) {
+          translationRequest = null;
+          throw error;
+        });
+      return translationRequest;
+    }
+
+    function addTranslation(panel, label, value, language) {
+      const paragraph = document.createElement('p');
+      paragraph.lang = language;
+      const heading = document.createElement('strong');
+      heading.textContent = label;
+      paragraph.append(heading, document.createTextNode(value));
+      panel.appendChild(paragraph);
+    }
+
+    const bookmarksKey = 'islamicWorldQuranBookmarks';
+    let bookmarks = [];
+    try {
+      const savedBookmarks = JSON.parse(localStorage.getItem(bookmarksKey) || '[]');
+      if (Array.isArray(savedBookmarks)) bookmarks = savedBookmarks;
+    } catch (error) {
+      readerStatus.textContent = 'Alamisho zilizohifadhiwa hazikuweza kusomwa.';
+      console.error('Could not read Quran bookmarks:', error);
+    }
+
+    ayahItems.forEach(function (item, index) {
+      const ayahNumber = index + 1;
+      const translateButton = item.querySelector('.translate-btn');
+      const bookmarkButton = item.querySelector('.bookmark-btn');
+      const shareButton = item.querySelector('.share-btn');
+      const translationPanel = item.querySelector('.translation-panel');
+      const bookmark = { surahId: surahId, ayah: ayahNumber };
+      const isBookmarked = bookmarks.some(function (saved) {
+        return saved.surahId === bookmark.surahId && saved.ayah === bookmark.ayah;
+      });
+
+      if (isBookmarked) {
+        bookmarkButton.setAttribute('aria-pressed', 'true');
+        bookmarkButton.title = 'Ondoa alamisho';
+        bookmarkButton.setAttribute('aria-label', 'Ondoa alamisho kwenye aya ' + ayahNumber);
+        bookmarkButton.innerHTML = '<i class="fa-solid fa-bookmark" aria-hidden="true"></i>';
+      }
+
+      translateButton.addEventListener('click', async function () {
+        if (!translationPanel.hidden) {
+          translationPanel.hidden = true;
+          translateButton.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        translationPanel.hidden = false;
+        translateButton.setAttribute('aria-expanded', 'true');
+        translationPanel.textContent = 'Inapakia tafsiri...';
+        try {
+          const result = await loadTranslations();
+          translationPanel.replaceChildren();
+          addTranslation(translationPanel, 'English — Saheeh International', result.english[index], 'en');
+          addTranslation(translationPanel, 'Kiswahili — Ali Muhsin Al-Barwani', result.swahili[index], 'sw');
+          const source = document.createElement('small');
+          source.className = 'translation-source';
+          source.textContent = 'Chanzo: AlQuran.cloud API';
+          translationPanel.appendChild(source);
+        } catch (error) {
+          translationPanel.textContent = 'Tafsiri haikupatikana. Jaribu tena ukiwa na intaneti.';
+          console.error('Could not load translations for surah ' + surahId + ', ayah ' + ayahNumber + ':', error);
+        }
+      });
+
+      bookmarkButton.addEventListener('click', function () {
+        const currentlySaved = bookmarkButton.getAttribute('aria-pressed') === 'true';
+        const nextBookmarks = currentlySaved
+          ? bookmarks.filter(function (saved) {
+              return saved.surahId !== bookmark.surahId || saved.ayah !== bookmark.ayah;
+            })
+          : bookmarks.concat(bookmark);
+        try {
+          localStorage.setItem(bookmarksKey, JSON.stringify(nextBookmarks));
+          bookmarks = nextBookmarks;
+          bookmarkButton.setAttribute('aria-pressed', String(!currentlySaved));
+          bookmarkButton.title = currentlySaved ? 'Weka alamisho' : 'Ondoa alamisho';
+          bookmarkButton.setAttribute('aria-label', (currentlySaved ? 'Weka' : 'Ondoa') + ' alamisho kwenye aya ' + ayahNumber);
+          bookmarkButton.innerHTML = currentlySaved
+            ? '<i class="fa-regular fa-bookmark" aria-hidden="true"></i>'
+            : '<i class="fa-solid fa-bookmark" aria-hidden="true"></i>';
+          readerStatus.textContent = currentlySaved ? 'Alamisho limeondolewa.' : 'Aya imehifadhiwa kwenye alamisho.';
+        } catch (error) {
+          readerStatus.textContent = 'Alamisho halikuweza kuhifadhiwa kwenye kifaa hiki.';
+          console.error('Could not save Quran bookmark:', error);
+        }
+      });
+
+      shareButton.addEventListener('click', async function () {
+        const url = new URL('surah.html?id=' + surahId + '#ayah-' + ayahNumber, window.location.href).href;
+        const shareText = surah.english + ', aya ' + ayahNumber + ': ' + item.querySelector('.ayah-text').textContent;
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: surah.english + ' — Quran', text: shareText, url: url });
+            readerStatus.textContent = 'Aya imeshirikiwa.';
+          } else if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(shareText + '\n' + url);
+            readerStatus.textContent = 'Kiungo cha aya kimenakiliwa.';
+          } else {
+            window.prompt('Nakili aya na kiungo hiki:', shareText + '\n' + url);
+          }
+        } catch (error) {
+          if (error.name !== 'AbortError') {
+            readerStatus.textContent = 'Aya haikuweza kushirikiwa.';
+            console.error('Could not share Quran ayah:', error);
+          }
+        }
+      });
+    });
+
+    const nav = document.getElementById("mainNav");
+    window.addEventListener("scroll", function () {
+      nav.classList.toggle("scrolled", window.scrollY > 20);
+    });
+    const menuBtn = document.querySelector(".menu-btn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", function () {
+      const isOpen = mobileMenu.classList.toggle("active");
+      const icon = menuBtn.querySelector("i");
+      icon.className = isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+      menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+    });
+    document.querySelectorAll(".nav-menu a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mobileMenu.classList.remove("active");
+        const icon = menuBtn.querySelector("i");
+        icon.className = "fa-solid fa-bars";
+        menuBtn.setAttribute("aria-label", "Open menu");
+      });
+    });
+    const langBtn = document.getElementById("languageBtn");
+    let langEn = true;
+    langBtn.setAttribute('aria-pressed', 'false');
+    langBtn.setAttribute('title', 'Language: English');
+    langBtn.addEventListener("click", function () {
+      langEn = !langEn;
+      document.getElementById("languageText").textContent = langEn ? "English" : "Swahili";
+      langBtn.setAttribute('aria-pressed', String(!langEn));
+      langBtn.setAttribute('title', langEn ? 'Language: English' : 'Lugha: Kiswahili');
+    });
+  </script>
+
+<script src="auth.js"></script>
+<script src="surah-sync.js"></script>
+</body>
+</html>

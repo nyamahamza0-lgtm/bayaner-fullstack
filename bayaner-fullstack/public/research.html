@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Islamic Research | Bayaner</title>
+  <meta name="theme-color" content="#161623">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="bayaner.png" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  <link rel="stylesheet" href="pages.css">
+  <style>.hero{background-image:linear-gradient(rgba(16,44,36,.74),rgba(16,44,36,.88)),url("Research.jpg")}</style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="bayaner.jpg" alt=""><span>Bayaner</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#education">Education</a>
+      <a href="research.html" class="active" aria-current="page">Research</a>
+      <a href="news.html">News</a>
+      <a href="account.html">Account</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero"><div class="hero-inner"><div class="hero-eyebrow"><i class="fa-solid fa-microscope"></i> Research</div><h1>Dive Deep into Scholarship</h1><p>Explore trusted lectures and written records covering history, science, and Islamic thought.</p></div></section>
+    <section class="main" aria-labelledby="resTitle">
+      <div class="section-heading"><span>Lectures &amp; Articles</span><h2 id="resTitle">Research Library</h2></div>
+      <div class="grid" id="list" aria-live="polite"><p class="status">Loading research&hellip;</p></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h3>Bayaner</h3><p>A comprehensive hub for Islamic education, research, and news.</p></div>
+      <div class="footer-links"><h3>Quick Links</h3><a href="index.html">Home</a><a href="index.html#education">Education</a><a href="research.html">Research</a><a href="news.html">News</a></div>
+      <div class="footer-links"><h3>Resources</h3><a href="quran.html">Quran Recitation</a><a href="tutorials.html">Tutorials</a><a href="library.html">Library</a></div>
+    </div>
+    <div class="copyright">&copy;2026 Bayaner. All rights reserved.</div>
+  </footer>
+  <script>
+  (function () {
+    var list = document.getElementById('list');
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function media(it) {
+      var m = el('div', 'card-media');
+      if (it.type === 'article') { m.classList.add('doc'); m.appendChild(el('i', 'fa-solid fa-file-lines')); return m; }
+      if (it.youtubeId) {
+        var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(it.youtubeId); f.title = it.title; f.loading = 'lazy';
+        f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; m.appendChild(f); return m;
+      }
+      var v = document.createElement('video'); v.controls = true; v.playsInline = true; v.preload = 'none'; if (it.poster) v.poster = it.poster; v.setAttribute('aria-label', it.title);
+      var s = document.createElement('source'); s.src = it.videoSrc; s.type = 'video/mp4'; v.appendChild(s); v.appendChild(document.createTextNode('Your browser does not support the video tag.')); m.appendChild(v); return m;
+    }
+    fetch('/api/research').then(function (r) { return r.json(); }).then(function (d) {
+      list.replaceChildren();
+      d.items.forEach(function (it) {
+        var isArticle = it.type === 'article', card = el(isArticle ? 'a' : 'article', 'card');
+        if (isArticle) card.href = 'article.html?id=' + encodeURIComponent(it.articleSlug);
+        var b = el('div', 'card-body'); var meta = el('div', 'meta'); meta.append(el('strong', null, isArticle ? 'Article' : 'Video'), el('span', null, it.duration));
+        b.append(meta, el('h3', null, it.title), el('p', null, it.author));
+        card.append(media(it), b); list.appendChild(card);
+      });
+      if (!d.items.length) list.appendChild(el('p', 'empty', 'No research items yet.'));
+    }).catch(function () { list.replaceChildren(el('p', 'empty', 'Research could not be loaded. Check your connection and try again.')); });
+  })();
+  </script>
+  <script src="register-sw.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

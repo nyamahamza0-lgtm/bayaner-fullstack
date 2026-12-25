@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Articles | Bayaner</title>
+  <meta name="theme-color" content="#161623">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="bayaner.png" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="bayaner.jpg" alt=""><span>Bayaner</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#education">Education</a>
+      <a href="research.html">Research</a>
+      <a href="news.html">News</a>
+      <a href="account.html">Account</a>
+    </nav>
+  </header>
+  <main id="root">
+    <section class="hero"><div class="hero-inner"><div class="hero-eyebrow"><i class="fa-solid fa-book-open"></i> Articles</div><h1 id="heroTitle">Articles</h1><p id="heroText">Short, reliable introductions to Islamic studies.</p></div></section>
+    <section class="main"><div class="chips" id="chips" role="group" aria-label="Filter by category"></div><div class="grid" id="list" aria-live="polite"><p class="status">Loading&hellip;</p></div></section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><h3>Bayaner</h3><p>A comprehensive hub for Islamic education, research, and news.</p></div>
+      <div class="footer-links"><h3>Quick Links</h3><a href="index.html">Home</a><a href="index.html#education">Education</a><a href="research.html">Research</a><a href="news.html">News</a></div>
+      <div class="footer-links"><h3>Resources</h3><a href="quran.html">Quran Recitation</a><a href="tutorials.html">Tutorials</a><a href="library.html">Library</a></div>
+    </div>
+    <div class="copyright">&copy;2026 Bayaner. All rights reserved.</div>
+  </footer>
+  <script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var key = params.get('id') || params.get('slug'), category = params.get('category') || '';
+    var root = document.getElementById('root');
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function fmt(d) { var x = new Date(String(d).replace(' ', 'T') + 'Z'); return isNaN(x) ? '' : x.toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' }); }
+    function showArticle() {
+      fetch('/api/articles/' + encodeURIComponent(key)).then(function (r) { if (!r.ok) throw new Error('nf'); return r.json(); }).then(function (d) {
+        var a = d.article; document.title = a.title + ' | Bayaner';
+        var wrap = el('article', 'article'), back = el('a', 'back', '← All ' + a.category + ' articles'); back.href = 'article.html?category=' + encodeURIComponent(a.category);
+        var meta = el('div', 'meta'); meta.append(el('span', null, a.category), el('span', null, a.author), el('span', null, a.readMinutes + ' min read'), el('span', null, fmt(a.publishedAt)));
+        wrap.append(back, el('h1', null, a.title), meta);
+        a.body.split(/\n\s*\n/).forEach(function (p) { wrap.appendChild(el('p', null, p.trim())); });
+        root.replaceChildren(wrap);
+      }).catch(function () {
+        var w = el('section', 'main'); w.append(el('p', 'empty', 'This article was not found.')); var l = el('a', 'back', '← Browse articles'); l.href = 'article.html'; w.appendChild(l); root.replaceChildren(w);
+      });
+    }
+    function showList(cat) {
+      category = cat;
+      document.getElementById('heroTitle').textContent = cat || 'Articles';
+      fetch('/api/articles' + (cat ? '?category=' + encodeURIComponent(cat) : '')).then(function (r) { return r.json(); }).then(function (d) {
+        var list = document.getElementById('list'), chips = document.getElementById('chips'); list.replaceChildren();
+        d.articles.forEach(function (a) {
+          var c = el('a', 'card'); c.href = 'article.html?id=' + encodeURIComponent(a.slug);
+          var b = el('div', 'card-body'), meta = el('div', 'meta'); meta.append(el('strong', null, a.category), el('span', null, a.readMinutes + ' min read'));
+          b.append(meta, el('h3', null, a.title), el('p', null, a.summary)); c.appendChild(b); list.appendChild(c);
+        });
+        if (!d.articles.length) list.appendChild(el('p', 'empty', 'No articles in this category yet.'));
+        if (!chips.children.length) [''].concat(d.categories).forEach(function (c) {
+          var b = el('button', 'chip', c || 'All'); b.type = 'button'; b.dataset.cat = c;
+          b.onclick = function () { history.replaceState(null, '', c ? '?category=' + encodeURIComponent(c) : 'article.html'); showList(c); }; chips.appendChild(b);
+        });
+        Array.prototype.forEach.call(chips.children, function (b) { b.classList.toggle('active', b.dataset.cat.toLowerCase() === cat.toLowerCase()); });
+      }).catch(function () { document.getElementById('list').replaceChildren(el('p', 'empty', 'Articles could not be loaded. Check your connection and try again.')); });
+    }
+    if (key) showArticle(); else showList(category);
+  })();
+  </script>
+  <script src="register-sw.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d35">
+
+  <title>Admin Login | Bayaner</title>
+
+  <!-- Bayaner favicon -->
+  <link rel="icon" type="image/jpeg" href="bayaner.png">
+  <link rel="apple-touch-icon" href="bayaner.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #0c172b, #172c4d);
+      font-family: 'DM Sans', sans-serif;
+      color: #17243a;
+    }
+
+    .login-card {
+      width: min(100%, 440px);
+      padding: 38px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 24px 80px #0005;
+    }
+
+    /* BAYANER LOGO FIX */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 30px;
+      color: #152440;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      object-fit: cover;
+      display: block;
+      border-radius: 15px;
+      border: 2px solid #e5eaf2;
+      padding: 2px;
+      background: #fff;
+    }
+
+    .sub {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #8792a6;
+      margin-top: 3px;
+    }
+
+    .eyebrow {
+      color: #6879e8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: 29px;
+    }
+
+    .muted {
+      color: #8190a5;
+      line-height: 1.6;
+      font-size: 14px;
+      margin: 0 0 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 17px 0 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce2ec;
+      border-radius: 10px;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #6677ed;
+      box-shadow: 0 0 0 3px #6677ed20;
+    }
+
+    button {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      background: #172b4b;
+      color: white;
+      padding: 15px;
+      font: 700 15px 'DM Sans', sans-serif;
+      margin-top: 23px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .message {
+      min-height: 20px;
+      color: #b42318;
+      font-size: 13px;
+      margin: 14px 0 0;
+    }
+
+    .foot {
+      text-align: center;
+      color: #a2adbd;
+      font-size: 12px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 26px;
+      }
+    }
+
+/* SHOW / HIDE PASSWORD */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 50px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.toggle-password:hover {
+  color: #172b4b;
+  background: #eef2ff;
+  border-radius: 8px;
+}
+
+  </style>
+
+  <script src="admin-login.js" defer></script>
+</head>
+
+<body>
+  <main class="login-card">
+
+    <div class="brand">
+      <img src="bayaner.png" alt="Bayaner Logo">
+      <span>
+        Bayaner
+        <span class="sub">ADMIN PANEL</span>
+      </span>
+    </div>
+
+    <p class="eyebrow">SECURE ACCESS</p>
+
+    <h1>Welcome back</h1>
+
+    <p class="muted">
+      Sign in with your authorised Bayaner administrator account.
+    </p>
+
+    <form id="adminLoginForm">
+
+      <label for="email">Admin email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="username"
+        required
+        maxlength="254"
+        placeholder="admin@example.com"
+      >
+
+     <label for="password">Password</label>
+
+<div class="password-wrapper">
+  <input
+    id="password"
+    name="password"
+    type="password"
+    autocomplete="current-password"
+    required
+    maxlength="128"
+    placeholder="Enter your password"
+  >
+
+  <button
+    type="button"
+    id="togglePassword"
+    class="toggle-password"
+    aria-label="Show password"
+    aria-pressed="false"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+</div>
+
+      <button id="loginButton" type="submit">
+        Sign in to dashboard
+      </button>
+
+      <p class="message" id="loginMessage" role="alert"></p>
+    </form>
+
+    <div class="foot">
+      © <span id="year"></span> Bayaner · Authorised access only
+    </div>
+
+  </main>
+
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+  const passwordInput = document.getElementById("password");
+  const togglePassword = document.getElementById("togglePassword");
+
+  togglePassword.addEventListener("click", () => {
+    const show = passwordInput.type === "password";
+
+    passwordInput.type = show ? "text" : "password";
+
+    togglePassword.setAttribute("aria-pressed", String(show));
+    togglePassword.setAttribute(
+      "aria-label",
+      show ? "Hide password" : "Show password"
+    );
+
+    togglePassword.innerHTML = `
+      <svg width="22" height="22" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+        <circle cx="12" cy="12" r="3"/>
+        ${show ? '<path d="M3 3l18 18"/>' : ''}
+      </svg>
+    `;
+  });
+
+  </script>
+</body>
+</html>
