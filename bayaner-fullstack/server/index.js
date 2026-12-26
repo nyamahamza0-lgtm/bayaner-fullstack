@@ -90,6 +90,81 @@ function auth(req, res, next) {
   next();
 }
 
+// ---- TEMPORARY ADMIN SETUP ----
+app.post('/api/admin/setup-once', async (req, res) => {
+  try {
+    const supplied = String(req.get('x-admin-setup-secret') || '');
+    const expected = String(process.env.ADMIN_SETUP_SECRET || '');
+
+    if (
+      !expected ||
+      supplied.length !== expected.length ||
+      !crypto.timingSafeEqual(
+        Buffer.from(supplied),
+        Buffer.from(expected)
+      )
+    ) {
+      return res.status(404).json({ error: 'Not found.' });
+    }
+
+    const name = String(req.body.name || 'Bayaner Administrator').trim();
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const password = String(req.body.password || '');
+
+    if (name.length < 2 || name.length > 80) {
+      return res.status(400).json({ error: 'Jina si sahihi.' });
+    }
+
+    if (!EMAIL_RE.test(email) || email.length > 254) {
+      return res.status(400).json({ error: 'Email si sahihi.' });
+    }
+
+    if (password.length < 12 || password.length > 128) {
+      return res.status(400).json({
+        error: 'Password lazima iwe na herufi angalau 12.'
+      });
+    }
+
+    const existingAdmin = db.prepare(
+      "SELECT id FROM users WHERE role='admin' LIMIT 1"
+    ).get();
+
+    if (existingAdmin) {
+      return res.status(409).json({
+        error: 'Admin tayari yupo.'
+      });
+    }
+
+    const hash = await bcrypt.hash(password, 12);
+
+    const existingUser = db.prepare(
+      'SELECT id FROM users WHERE email=?'
+    ).get(email);
+
+    if (existingUser) {
+      db.prepare(
+        "UPDATE users SET name=?, password_hash=?, role='admin' WHERE id=?"
+      ).run(name, hash, existingUser.id);
+    } else {
+      db.prepare(
+        "INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,'admin')"
+      ).run(name, email, hash);
+    }
+
+    return res.json({
+      message: 'Akaunti ya Admin imetengenezwa kikamilifu.',
+      email
+    });
+
+  } catch (error) {
+    console.error('Admin setup error:', error);
+    return res.status(500).json({
+      error: 'Imeshindikana kutengeneza Admin.'
+    });
+  }
+});
+// ---- END TEMPORARY ADMIN SETUP ----
+
 function adminOnly(req, res, next) {
   auth(req, res, () => {
     if (req.user.role !== 'admin') return res.status(403).json({ error: 'Huna ruhusa ya kufungua eneo la Admin.' });
