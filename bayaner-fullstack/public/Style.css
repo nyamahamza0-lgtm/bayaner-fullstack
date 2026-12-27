@@ -4546,3 +4546,275 @@ html[dir="rtl"] .auth-hover-card {
     padding-top: 4px;
   }
 }
+
+
+/* =========================================
+   BAYANER EDUCATION & LESSON CARDS
+   RESPONSIVE SIZE FIX
+========================================= */
+
+#education.main-content {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  display: block;
+  padding: 100px 20px 40px;
+  box-sizing: border-box;
+}
+
+#Education {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Cards container */
+.lessons {
+  display: grid;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+  align-items: stretch;
+  justify-content: center;
+  justify-items: stretch;
+
+  padding: 10px 0 28px;
+  box-sizing: border-box;
+}
+
+/* Every card has equal dimensions */
+.lessons .lesson-card,
+.lessons .lesson-card:last-child {
+  width: 100%;
+  height: 350px;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  float: none;
+  box-sizing: border-box;
+}
+
+/* Card image and link */
+.lessons .lesson-card a {
+  display: flex;
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+  border-radius: 12px;
+  box-sizing: border-box;
+
+  align-items: flex-end;
+}
+
+/* Background images */
+.lessons .lesson-card [class$="-image"] {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Text area */
+.lessons .lesson-card .lesson-info {
+  width: 100%;
+  padding: 45px 18px 20px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1024px) {
+  .lessons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .lessons .lesson-card,
+  .lessons .lesson-card:last-child {
+    height: 330px;
+  }
+}
+
+/* =========================================
+   MOBILE PHONES
+========================================= */
+
+@media (max-width: 600px) {
+  #education.main-content {
+    padding: 85px 14px 30px;
+  }
+
+  #Education {
+    width: 100%;
+  }
+
+  .lessons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 10px 0 24px;
+  }
+
+  .lessons .lesson-card,
+  .lessons .lesson-card:last-child {
+    width: 100%;
+    height: 310px;
+    min-height: 310px;
+  }
+
+  .lessons .lesson-card a {
+    min-height: 0;
+  }
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+  .lessons .lesson-card,
+  .lessons .lesson-card:last-child {
+    height: 280px;
+    min-height: 280px;
+  }
+}
+
+
+
+/* ===== BAYANER: final responsive layout (all screen sizes) ===== */
+html { scroll-padding-top: 80px; }
+*, *::before, *::after { box-sizing: border-box; }
+img, video { max-width: 100%; }
+.nav { max-width: 100%; }
+.nav-menu { max-width: 100%; max-height: calc(100dvh - 65px); overflow-y: auto; }
+#education.main-content {
+  width: 100%; max-width: none; height: auto; min-height: 0;
+  padding: 70px 16px 40px; display: block;
+}
+#Education { width: 100%; max-width: 1180px; margin-inline: auto; }
+.lessons {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 280px));
+  justify-content: center; align-items: stretch; gap: 18px;
+  width: 100%; max-width: 1180px; margin: 0 auto; padding: 10px 0 28px;
+}
+.lessons .lesson-card, .lessons .lesson-card:last-child {
+  width: 100%; max-width: 100%; min-width: 0; height: 350px; min-height: 0;
+  margin: 0; float: none;
+}
+.lessons .lesson-card a { width: 100%; height: 100%; min-height: 0; }
+.lessons .lesson-card .lesson-info { width: 100%; overflow-wrap: anywhere; }
+#platform, #research, #news, .join {
+  width: min(1180px, calc(100% - 32px)); max-width: 100%;
+  margin-inline: auto;
+}
+.platform-library-platform, .research-library-research, .news-library-news {
+  min-width: 0;
+}
+.research-library-card, .news-library-card, .platform-library-card {
+  min-width: 0; overflow-wrap: anywhere;
+}
+.join { height: auto; min-height: 260px; padding: 24px 16px; }
+.end { width: 100%; height: auto; }
+.end > div { min-width: 0; }
+#end4, #end4 input { max-width: 100%; }
+#end4 input { width: 100%; }
+#end5 { grid-column: 1 / -1; }
+@media (min-width: 981px) {
+  .nav .left-nav { gap: 2px; }
+  .nav .left-nav a { padding-inline: 8px; }
+}
+@media (max-width: 980px) {
+  .nav .left-nav { display: none; }
+  .nav .menu-btn { display: block; }
+  .lessons { grid-template-columns: repeat(2, minmax(0, 280px)); }
+  .lessons .lesson-card, .lessons .lesson-card:last-child { height: 350px; }
+  .platform-library-platform, .research-library-research, .news-library-news {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .platform-ad-card { grid-column: span 2; }
+  .end { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .nav { padding: 6px 12px; gap: 8px; min-height: 55px; }
+  #logo { max-width: 48%; margin-right: 0; }
+  #logo img { width: 38px; height: 38px; }
+  .nav .right-nav { gap: 6px; }
+  .nav-menu { top: 55px; width: min(280px, 100%); }
+  .language-menu { width: min(250px, 75vw); }
+  .content { padding: 95px 14px 35px; min-height: 85vh; }
+  .content h2 { font-size: clamp(26px, 7vw, 40px); }
+  .content .search-box { width: min(280px, 100%); }
+  .content .search-box input { width: 100%; }
+  #education.main-content { padding: 45px 14px 28px; }
+  .lessons { grid-template-columns: minmax(0, 280px); gap: 16px; }
+  .lessons .lesson-card, .lessons .lesson-card:last-child {
+    width: 100%; height: 350px; min-height: 0;
+  }
+  #platform, #research, #news, .join { width: calc(100% - 24px); }
+  #research, #news { margin-top: 42px; }
+  .platform-library-platform, .research-library-research, .news-library-news {
+    grid-template-columns: minmax(0, 1fr); gap: 14px;
+  }
+  .platform-ad-card { grid-column: span 1; }
+  .platform-ad-content { padding: 22px 16px 100px; }
+  .footer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer > div { min-width: 0; border: 0; }
+  .end { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .end #end1, .end #end2, .end #end3, .end #end4, .end #end5 {
+    grid-area: auto; width: 100%; margin: 0; float: none;
+  }
+  .end #end5 { flex-wrap: wrap; }
+  .join { margin-block: 30px; }
+}
+@media (max-width: 360px) {
+  .nav #logo { font-size: 15px; }
+  .nav #lang button { padding-inline: 6px; }
+}
+
+/* ===== Language card: responsive ===== */
+#lang { position: relative; flex-shrink: 0; }
+#lang .language-menu {
+  box-sizing: border-box;
+  width: min(250px, calc(100vw - 24px));
+  max-height: min(420px, calc(100dvh - 90px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 1200;
+}
+#lang .language-menu button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  white-space: normal;
+}
+@media (max-width: 980px) {
+  #lang .language-menu { width: min(240px, calc(100vw - 24px)); }
+}
+@media (max-width: 600px) {
+  #lang .language-menu {
+    position: fixed;
+    top: 70px;
+    right: 12px;
+    left: auto;
+    width: min(240px, calc(100vw - 24px));
+    max-height: calc(100dvh - 90px);
+  }
+  html[dir="rtl"] #lang .language-menu { left: 12px; right: auto; }
+  #lang .language-menu button { min-height: 44px; padding: 8px 10px; }
+  #lang .language-menu button span { font-size: 16px; }
+  #lang .language-menu button small { font-size: 12px; }
+}

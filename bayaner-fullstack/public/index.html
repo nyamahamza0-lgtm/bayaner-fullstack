@@ -310,7 +310,7 @@
 
       <button type="button" id="Start">
 
-        <a href="#"
+        <a href="#education"
            data-en="Start Learning"
            data-ar="ابدأ التعلم">
 
@@ -350,62 +350,29 @@
 
   <!-- ================= STATISTICS ================= -->
 
-  <div class="footer">
+<div class="footer">
 
-
-    <div id="footer-1">
-
-      <h2>114</h2>
-
-      <span
-        data-en="Surahs"
-        data-ar="السور">
-        Surahs
-      </span>
-
-    </div>
-
-
-    <div id="footer-2">
-
-      <h2>6,236</h2>
-
-      <span
-        data-en="Verses"
-        data-ar="الآيات">
-        Verses
-      </span>
-
-    </div>
-
-
-    <div id="footer-3">
-
-      <h2>1,200+</h2>
-
-      <span
-        data-en="Videos"
-        data-ar="فيديو">
-        Videos
-      </span>
-
-    </div>
-
-
-    <div id="footer-4">
-
-      <h2>50K+</h2>
-
-      <span
-        data-en="Learners"
-        data-ar="المتعلمون">
-        Learners
-      </span>
-
-    </div>
-
-
+  <div id="footer-1">
+    <h2>114</h2>
+    <span data-en="Surahs" data-ar="السور">Surahs</span>
   </div>
+
+  <div id="footer-2">
+    <h2>6,236</h2>
+    <span data-en="Verses" data-ar="الآيات">Verses</span>
+  </div>
+
+  <div id="footer-3">
+    <h2 id="videosCount">0+</h2>
+    <span data-en="Videos" data-ar="فيديو">Videos</span>
+  </div>
+
+  <div id="footer-4">
+    <h2 id="learnersCount">0+</h2>
+    <span data-en="Learners" data-ar="المتعلمون">Learners</span>
+  </div>
+
+</div>
 
 
   <!-- ================= EDUCATION ================= -->
@@ -2376,6 +2343,30 @@ Iran Responds to Trump’s warning: ‘We will absolutely NOT tolerate any aggre
       console.warn("Could not restore the saved language.", error);
     }
     changeLanguage(savedLanguage);
+
+
+async function updateFooterStats() {
+  try {
+    const response = await fetch('/api/public/stats');
+
+    if (!response.ok) {
+      throw new Error('Failed to load statistics');
+    }
+
+    const data = await response.json();
+
+    document.getElementById('videosCount').textContent =
+      Number(data.videosCount).toLocaleString() + '+';
+
+    document.getElementById('learnersCount').textContent =
+      Number(data.learnersCount).toLocaleString() + '+';
+
+  } catch (error) {
+    console.error('Bayaner footer error:', error);
+  }
+}
+
+updateFooterStats();
 
 
   </script>

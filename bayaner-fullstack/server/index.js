@@ -178,6 +178,71 @@ app.get('/api/health', (_req, res) => {
   catch { res.status(503).json({ status: 'error', database: 'unavailable' }); }
 });
 
+
+// =====================================
+// BAYANER PUBLIC FOOTER STATISTICS
+// =====================================
+
+app.get('/api/public/stats', (_req, res) => {
+  try {
+    // Hesabu videos kutoka Research
+    const researchVideos = db.prepare(`
+      SELECT COUNT(*) AS total
+      FROM research
+      WHERE type = 'video'
+    `).get().total;
+
+    // Hesabu videos kutoka Education
+    const educationVideos = db.prepare(`
+      SELECT COUNT(*) AS total
+      FROM education
+      WHERE video_url IS NOT NULL
+      AND TRIM(video_url) != ''
+    `).get().total;
+
+    // Hesabu videos kutoka News
+    const newsVideos = db.prepare(`
+      SELECT COUNT(*) AS total
+      FROM news
+      WHERE video_id IS NOT NULL
+      AND TRIM(video_id) != ''
+    `).get().total;
+
+    // Jumla ya videos zote
+    const videosCount =
+      researchVideos + educationVideos + newsVideos;
+
+    // Hesabu learners pekee, bila admins
+    const learnersCount = db.prepare(`
+      SELECT COUNT(*) AS total
+      FROM users
+      WHERE role = 'user'
+    `).get().total;
+
+    res.setHeader('Cache-Control', 'no-store');
+
+    res.json({
+      surahsCount: 114,
+      versesCount: 6236,
+      videosCount,
+      learnersCount
+    });
+
+  } catch (error) {
+    console.error('Footer statistics error:', error);
+
+    res.status(500).json({
+      error: 'Failed to load Bayaner statistics.'
+    });
+  }
+});
+
+// =====================================
+// END BAYANER PUBLIC FOOTER STATISTICS
+// =====================================
+
+
+
 // ---- Quran ----
 app.get('/api/surahs', (req, res) => {
   const q = String(req.query.q || '').trim().toLowerCase();
